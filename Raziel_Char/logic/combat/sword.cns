@@ -13,6 +13,9 @@
 ;   2 = Lanzada / volando
 ;   3 = Caida en el suelo
 ;   4 = PERDIDA (lanzada y consumida; sigue en modo Reaver)
+; var(26) = Ultimo corte pedido con A (1201..1204).
+; var(27) = A estaba pulsado en el tick anterior de la serie.
+; var(28) = Combo C: 0 espera soltar C, 1 listo para otro toque, 2 toque guardado.
 ;
 ;==============================================================================
 
@@ -133,6 +136,399 @@ value = 0
 ctrl = 1
 
 ;==============================================================================
+; 1201..1204 - Cuatro cortes de pie con A. Cada corte tiene un solo impacto.
+;==============================================================================
+[Statedef 1201]
+type = S
+movetype = A
+physics = S
+anim = 1201
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+
+[State 1201, Iniciar serie de espada]
+type = VarSet
+trigger1 = Time = 0
+v = 26
+value = 1201
+
+[State 1201, Registrar la primera pulsacion]
+type = VarSet
+trigger1 = Time = 0
+v = 27
+value = 1
+
+[State 1201, Primer corte]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 8
+persistent = 0
+attr = S, NA
+damage = 28,0
+getpower = 28,0
+animtype = Light
+hitflag = MAF
+guardflag = MA
+pausetime = 6,6
+hitsound = 5,1
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 3
+ground.hittime = 30
+ground.velocity = -1,0
+guard.hittime = 9
+air.velocity = -2,-3
+
+[State 1201, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 1202]
+type = S
+movetype = A
+physics = S
+anim = 1202
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+
+[State 1202, Segundo corte]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 8
+persistent = 0
+attr = S, NA
+damage = 32,0
+getpower = 32,0
+animtype = Medium
+hitflag = MAF
+guardflag = MA
+pausetime = 6,6
+hitsound = 5,2
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 3
+ground.hittime = 36
+ground.velocity = -1,0
+guard.hittime = 9
+air.velocity = -2,-3
+
+[State 1202, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 1203]
+type = S
+movetype = A
+physics = S
+anim = 1203
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+
+[State 1203, Tercer corte]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 11
+persistent = 0
+attr = S, NA
+damage = 36,0
+getpower = 36,0
+animtype = Medium
+hitflag = MAF
+guardflag = MA
+pausetime = 7,7
+hitsound = 5,2
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 3
+ground.hittime = 44
+ground.velocity = -1,0
+guard.hittime = 10
+air.velocity = -2,-3
+
+; El cuarto corte prepara el golpe durante 31 ticks. Si Raziel se detiene
+; tras el tercero, recoge la espada antes de poder iniciar otra serie.
+[State 1203, Recoger la espada]
+type = ChangeAnim
+triggerall = Anim = 1203 && AnimTime = 0
+trigger1 = MoveHit = [1,32]
+value = 1000
+
+[State 1203, Fin]
+type = ChangeState
+trigger1 = Anim = 1203 && AnimTime = 0
+trigger2 = Anim = 1000 && (MoveHit = 0 || MoveHit >= 33)
+value = 0
+ctrl = 1
+
+[Statedef 1204]
+type = S
+movetype = A
+physics = S
+anim = 1204
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+
+[State 1204, Remate]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 12
+persistent = 0
+attr = S, NA
+damage = 48,0
+getpower = 48,0
+animtype = Hard
+hitflag = MAF
+guardflag = MA
+pausetime = 8,8
+hitsound = 5,2
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 10
+ground.hittime = 18
+ground.velocity = -5,0
+guard.hittime = 11
+air.velocity = -5,-4
+
+[State 1204, Fin de la serie]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;==============================================================================
+; 1205 - Estocada con giros (B). Un toque inicia todo el movimiento.
+[Statedef 1205]
+type = S
+movetype = A
+physics = S
+anim = 1205
+velset = 0,0
+ctrl = 0
+sprpriority = 2
+
+[State 1205, Entrada]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 8
+attr = S, NA
+id = 1205
+guardflag = MA
+hitflag = M
+damage = 8,0
+getpower = 6,0
+animtype = Light
+ground.type = Low
+ground.hittime = 10
+guard.hittime = 8
+ground.slidetime = 0
+ground.velocity = 0,0
+ground.cornerpush.veloff = 0
+pausetime = 2,2
+hitsound = 5,1
+guardsound = 6,0
+
+[State 1205, Giros]
+type = HitDef
+triggerall = var(20) = 0
+triggerall = MoveHit && NumTarget(1205) > 0
+trigger1 = AnimElem = 11
+trigger2 = AnimElem = 14
+trigger3 = AnimElem = 17
+trigger4 = AnimElem = 20
+trigger5 = AnimElem = 23
+attr = S, NA
+id = 1205
+chainID = 1205
+hitflag = M
+damage = 7,0
+getpower = 2,0
+animtype = Light
+ground.type = Low
+ground.hittime = 10
+guard.hittime = 8
+ground.slidetime = 0
+ground.velocity = 0,0
+ground.cornerpush.veloff = 0
+pausetime = 0,0
+hitsound = -1,0
+guardsound = 6,0
+sparkno = -1
+
+[State 1205, Ultimo giro]
+type = HitDef
+triggerall = var(20) = 0
+triggerall = MoveHit && NumTarget(1205) > 0
+trigger1 = AnimElem = 26
+attr = S, NA
+id = 1205
+chainID = 1205
+hitflag = M
+damage = 5,0
+getpower = 4,0
+animtype = Light
+ground.type = Low
+ground.hittime = 7
+guard.hittime = 8
+ground.slidetime = 4
+ground.velocity = -2,0
+ground.cornerpush.veloff = 0
+pausetime = 1,1
+hitsound = -1,0
+guardsound = 6,0
+sparkno = -1
+
+[State 1205, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;==============================================================================
+; 1206 - Corte con C; 1207 solo si acierta y se vuelve a pulsar C.
+;==============================================================================
+[Statedef 1206]
+type = S
+movetype = A
+physics = S
+juggle = 3
+anim = 1206
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+
+; Reiniciar el buffer: mantener C no cuenta como una segunda pulsacion.
+[State 1206, Reiniciar combo C]
+type = VarSet
+trigger1 = Time = 0
+persistent = 0
+v = 28
+value = 0
+
+; La unica caja roja esta en el elemento 13 (1036,12).
+[State 1206, Corte]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 13
+persistent = 0
+attr = S, NA
+damage = 40,0
+getpower = 40,0
+animtype = Medium
+hitflag = MAF
+guardflag = MA
+pausetime = 6,6
+hitsound = 5,2
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 3
+ground.hittime = 32
+ground.velocity = -1,0
+air.velocity = 0,-3
+
+; El CMD guarda la segunda pulsacion, incluso durante hitpause.
+; NO cortar la animacion 1206. El bloqueo o fallo no habilitan 1207.
+[State 1206, Enlazar 1207 al finalizar]
+type = ChangeState
+triggerall = var(20) = 0
+triggerall = MoveHit
+triggerall = var(28) = 2
+trigger1 = AnimTime = 0
+value = 1207
+ctrl = 0
+
+[State 1206, Fin sin seguimiento]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;==============================================================================
+; 1207 - Seguimiento con C. ONDA DE ENERGIA MULTIIMPACTO.
+;==============================================================================
+[Statedef 1207]
+type = S
+movetype = A
+physics = S
+anim = 1207
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+
+; ONDA 1208 - PROYECTIL MULTIIMPACTO
+; Aparece en el elemento 8 (1037,7). Mantiene la espada equipada.
+; CALIBRACION:
+; velocity = velocidad horizontal,vertical (unidades/tick).
+; projremovetime = tiempo de vida en ticks. 60 ticks ~= 1 segundo.
+; Recorrido aproximado = velocity X * projremovetime.
+; ground.velocity y guard.velocity = empuje al golpear y al bloquear.
+; projmisstime = intervalo minimo entre impactos.
+; Action 1208 tiene 49 cuadros de 1 tick y Loopstart en el ultimo.
+[State 1207, Onda 1208 - proyectil multiimpacto]
+type = Projectile
+triggerall = var(20) = 0
+trigger1 = AnimElem = 8
+persistent = 0
+projid = 1208
+projanim = 1208
+projhitanim = -1
+projremanim = 6507
+projcancelanim = 6507
+projremove = 0
+projhits = 50
+projmisstime = 5
+projremovetime = 49
+projedgebound = 1000
+projstagebound = 1000
+postype = p1
+offset = 8,-22
+projscale = 0.26,0.26
+projsprpriority = 5
+velocity = 2,0
+accel = 0,0
+
+attr = S, NP
+hitflag = MAF
+guardflag = MA
+damage = 4,0
+getpower = 2,0
+animtype = Light
+hitonce = 0
+pausetime = 0,0
+guard.pausetime = 0,0
+sparkno = -1
+guard.sparkno = -1
+hitsound = 5,1
+guardsound = 6,0
+ground.type = High
+ground.velocity = -3,0
+ground.slidetime = 8
+ground.hittime = 9
+guard.velocity = -3
+guard.slidetime = 8
+guard.hittime = 9
+guard.ctrltime = 8
+air.type = High
+air.velocity = -3,-1
+airguard.velocity = -3,0
+air.hittime = 9
+fall = 0
+
+[State 1207, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;==============================================================================
+
 ; 1210 - Lanzar la espada fisica (adelante + Z)
 ;==============================================================================
 [Statedef 1210]
@@ -216,6 +612,84 @@ v = 20
 value = 2
 
 [State 1210, Fin del lanzamiento]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;==============================================================================
+; 1212 - Launcher vertical con espada (atras + C).
+; Replica el impacto de 210; solo cambia el elemento activo y la animacion.
+;==============================================================================
+[Statedef 1212]
+type = S
+movetype = A
+physics = S
+juggle = 3
+anim = 1212
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+
+; Primera caja roja: elemento 8 (1034,7).
+[State 1212, Lanzamiento vertical]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 8
+persistent = 0
+attr = S, NA
+damage = 40
+getpower = 65,0
+animtype = Up
+air.animtype = Up
+hitflag = MAF
+ground.type = High
+ground.velocity = 0,-10
+air.type = High
+air.velocity = 0,-10
+fall = 1
+fall.recover = 0
+
+[State 1212, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;==============================================================================
+; 1213 - Golpe descendente con espada (adelante + C).
+; Base de 220; en el aire, Y positiva fuerza un golpe hacia el suelo.
+;==============================================================================
+[Statedef 1213]
+type = S
+movetype = A
+physics = S
+juggle = 4
+anim = 1213
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+
+; Primera caja roja: elemento 3 (1034,56).
+[State 1213, Golpe descendente]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 3
+persistent = 0
+attr = S, NA
+damage = 45
+getpower = 65,0
+hitflag = MAF
+ground.type = Trip
+ground.velocity = -5
+air.type = High
+; X = 0: caida vertical. Y positiva: hacia abajo.
+air.velocity = 0,6
+fall = 1
+air.fall = 1
+fall.recover = 0
+
+[State 1213, Fin]
 type = ChangeState
 trigger1 = AnimTime = 0
 value = 0

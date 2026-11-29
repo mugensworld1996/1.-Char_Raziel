@@ -252,16 +252,36 @@ Todavía faltan, entre otras cosas:
 
 ## Planes futuros
 
-- Raziel Vampiro
-- Fire Reaver
-- Lightning Reaver
-- Soul Reaver mejorado
+- Moveset completo con espada física: espada, puños y patadas.
+- Espada independiente: clavada en el suelo, clavada en el rival, volando o caída.
+- Pérdida automática de la espada física al recibir un golpe.
+- Sistema de energía obtenido principalmente al conectar ataques.
+- Nueve Reavers jugables: Spectral, Fire, Air, Water, Earth, Lightning, Light, Dark y Spirit.
+- Ataques comunes compartidos por los nueve Reavers y técnicas exclusivas por elemento.
+- Resonancias de la espada clavada solamente para Fire, Water, Earth y Dark.
+- Interacción de Spirit con la espada clavada en el rival.
 - Glide system
 - Más movilidad aérea
 - IA completa
 - Cinemáticas
 - Intro y endings
 - Más efectos visuales
+
+### Diseño jugable objetivo
+
+La visión futura divide el combate en dos modalidades principales:
+
+- **Espada física:** ataques con la espada combinados con puños y patadas. La
+  espada puede clavarse en el suelo, clavarse en el rival, lanzarse o caer.
+- **Modo Reaver:** ataques corporales comunes y técnicas exclusivas según el
+  Reaver activo. Los Reavers utilizan una barra de energía sin regeneración
+  pasiva automática.
+
+Spectral será el Reaver predeterminado y el único utilizable con la barra en
+cero. Los otros ocho necesitarán energía para activarse y consumirán el recurso
+más rápidamente. El diseño completo, incluyendo las reglas de energía y las
+habilidades planeadas para cada Reaver, se mantiene en `4. labs.txt` y no debe
+interpretarse como funcionalidad ya implementada.
 
 ## Créditos
 

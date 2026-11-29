@@ -66,7 +66,7 @@ ctrl = 1
 type    = S
 movetype= A
 physics = S
-juggle  = 4
+juggle  = 3
 ; Antes: poweradd = 65 (cargaba incluso sin acertar)
 ctrl = 0
 velset = 0,0
@@ -103,15 +103,21 @@ trigger1 = Time = 2
 
 attr = S, NA
 damage = 40
-getpower = 65, 0 ; Solo al impactar, 0 si bloquean
+getpower = 65, 0
+
+animtype = Up
+air.animtype = Up
+
+hitflag = MAF
 
 ground.type = High
-ground.velocity = -2
+ground.velocity = 0,-10
 
 air.type = High
-air.velocity = -200,-100
+air.velocity = 0,-10
 
 fall = 1
+fall.recover = 0
 
 ;---------------------------------------------------------------------------
 ; Standing Strong Punch
@@ -186,7 +192,8 @@ ctrl = 1
 
 [State 230, Hit]
 type = HitDef
-trigger1 = Time = 7
+trigger1 = AnimElem = 5
+persistent = 0
 
 attr = S, NA
 damage = 30
@@ -199,6 +206,8 @@ priority = 4, Hit
 
 ground.type = High
 ground.velocity = -4
+ground.hittime = 18
+guard.hittime = 0
 
 air.velocity = -2,-3
 
@@ -270,7 +279,8 @@ ctrl = 0
 
 [State 255, Hit]
 type = HitDef
-trigger1 = Time = 5
+trigger1 = AnimElem = 6
+persistent = 0
 
 attr = S, NA
 damage = 40
@@ -281,7 +291,8 @@ hitflag = MAF
 
 ground.type = High
 ground.velocity = -5
-ground.hittime = 15
+ground.hittime = 26
+guard.hittime = 15
 
 air.velocity = -3,-3
 
@@ -315,7 +326,8 @@ x = .96
 
 [State 260, Hit]
 type = HitDef
-trigger1 = Time = 4
+trigger1 = AnimElem = 8
+persistent = 0
 
 attr = S, NA
 damage = 70

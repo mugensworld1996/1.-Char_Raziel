@@ -92,6 +92,90 @@ value = 8
 ignorehitpause = 1
 
 
+;==============================================================================
+; ESPADA ATRAVESANDO A CUALQUIER RIVAL: EFECTOS CREADOS POR RAZIEL
+;==============================================================================
+; LA CORRECCION DE COMPATIBILIDAD:
+; Un Explod ejecutado por el rival dentro de State 6520 usa el AIR/SFF
+; del RIVAL, no el de Raziel; por eso no aparecia sobre Kung Fu Man.
+; Aqui Raziel crea SUS PROPIAS animaciones 6508/6509, ancladas a P2.
+;
+; SOLO SI EL PROJECTILE 6506 HA ACERTADO (NO SI FUE BLOQUEADO).
+; ProjHitTime(6506): ticks desde el ultimo acierto de ese proyectil;
+; -1 significa que no se produjo un hit. La ventana 0..15 permite
+; que P2 entre en el estado prestado antes de crear los efectos.
+;
+; PARA AJUSTAR MANUALMENTE EL EFECTO SOBRE EL RIVAL:
+; - pos = X,Y. X positivo: hacia delante del RIVAL; Y negativo: arriba.
+; - scale = ancho,alto. Ajustar por separado 6508 y 6509 si hace falta.
+; - facing = -1. Invertir el sentido con 1 cuando sea necesario.
+; - sprpriority: 6509 DETRAS, 6508 DELANTE. ontop=1 en 6508.
+; - El efecto sigue a P2 gracias a postype=p2 y bindtime=-1.
+;==============================================================================
+
+; 6509 = PARTE TRASERA (detras del cuerpo del rival).
+[State -2, Espada 6509 TRASERA sobre P2]
+type = Explod
+triggerall = !IsHelper
+triggerall = NumExplod(6509) = 0
+triggerall = ProjHitTime(6506) >= 0
+triggerall = ProjHitTime(6506) <= 15
+trigger1 = EnemyNear, StateNo = 6520
+ID = 6509
+anim = 6509
+postype = p2
+pos = -6,-69
+facing = -1
+bindtime = -1
+removetime = -1
+sprpriority = -5
+scale = 0.275,0.275
+ownpal = 1
+removeongethit = 0
+ignorehitpause = 1
+
+; 6508 = PARTE DELANTERA (por encima del cuerpo del rival).
+[State -2, Espada 6508 DELANTERA sobre P2]
+type = Explod
+triggerall = !IsHelper
+triggerall = NumExplod(6508) = 0
+triggerall = ProjHitTime(6506) >= 0
+triggerall = ProjHitTime(6506) <= 15
+trigger1 = EnemyNear, StateNo = 6520
+ID = 6508
+anim = 6508
+postype = p2
+pos = -6,-69
+facing = -1
+bindtime = -1
+removetime = -1
+sprpriority = 6
+ontop = 1
+scale = 0.275,0.275
+ownpal = 1
+removeongethit = 0
+ignorehitpause = 1
+
+; Al terminar o interrumpirse el stun, retirar la mitad DELANTERA.
+[State -2, Quitar espada 6508 si P2 sale del stun]
+type = RemoveExplod
+triggerall = !IsHelper
+triggerall = NumExplod(6508) > 0
+trigger1 = EnemyNear, StateNo != 6520
+trigger2 = RoundState = 0
+ID = 6508
+ignorehitpause = 1
+
+; Al terminar o interrumpirse el stun, retirar la mitad TRASERA.
+[State -2, Quitar espada 6509 si P2 sale del stun]
+type = RemoveExplod
+triggerall = !IsHelper
+triggerall = NumExplod(6509) > 0
+trigger1 = EnemyNear, StateNo != 6520
+trigger2 = RoundState = 0
+ID = 6509
+ignorehitpause = 1
+
 ;------------------------------------------------------------------------------
 ; INICIALIZACION
 ;------------------------------------------------------------------------------

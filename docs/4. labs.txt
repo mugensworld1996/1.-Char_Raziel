@@ -1,110 +1,262 @@
 # Raziel — MUGEN LABS
-# Lluvia de ideas / alcance futuro
+# Diseño jugable / lluvia de ideas consolidada
 # MUGEN 1.0
-# ACTUALIZADO: 09/09/2026
+# ACTUALIZADO: 27/11/2026
 
 ===============================================================================
 REGLA PRINCIPAL DE ESTE ARCHIVO
 ===============================================================================
 
-TODO lo escrito aquí debe tratarse como:
+Este documento reúne el DISEÑO FUTURO del personaje.
 
-    IDEA
-    DISEÑO
-    POSIBILIDAD
-    PLAN FUTURO
+Nada de lo descrito aquí debe considerarse implementado automáticamente.
 
-NO significa que ya exista en el código.
-
-Para saber qué está implementado de verdad:
+Estado técnico real:
 
     2. developer.txt
 
-Para saber qué controles funcionan de verdad:
+Controles que ya funcionan:
 
     3. gameplay.txt
 
-Este archivo puede contener ideas contradictorias o experimentales. No deben
-convertirse automáticamente en requisitos sin revisar primero el estado actual
-del proyecto.
+Clasificación:
 
+    DISEÑO ACORDADO
+        Dirección jugable actual.
 
+    DETALLE PENDIENTE
+        Valores, comandos, duración, daño, FX o balance todavía por probar.
 
-===============================================================================
-1. CONCEPTO CENTRAL: DOS FORMAS
-===============================================================================
-
-A) CON ESPADA FÍSICA
-B) SIN ESPADA FÍSICA / REAVER
-
-La arquitectura actual ya distingue ambas formas mediante var(20).
-
-La intención futura es que cada una termine sintiéndose como un moveset propio.
-
-
--------------------------------------------------------------------------------
-A) CON ESPADA
--------------------------------------------------------------------------------
-
-Ya existen:
-- Stand.
-- Walk Forward.
-- Walk Back.
-- Giro.
-- Clavar.
-- Recuperar.
-
-Todavía por desarrollar:
-- Stand -> Crouch.
-- Crouch.
-- Crouch -> Stand.
-- Jump Start.
-- Jump neutral.
-- Jump adelante.
-- Jump atrás.
-- Peak / Fall.
-- Landing.
-- Run / Dash.
-- Guard propio si fuera necesario.
-- GetHit propio si fuera necesario.
-- Normales.
-- Combos.
-- Specials.
-- Supers.
-
-
--------------------------------------------------------------------------------
-B) SIN ESPADA
--------------------------------------------------------------------------------
-
-El selector de Reaver ya utiliza Z.
-
-Por tanto, el diseño futuro de botones debe respetar esa decisión.
-
-Base deseada:
-
-    A = puños
-    B = patadas
-    C = garras
-    X = combinaciones / técnicas corporales
-    Y = ataque o habilidad principal del Reaver
-    Z = cambiar Reaver
-
-Los ataques adicionales del Reaver pueden utilizar:
-- direcciones + Y;
-- motion commands + Y/Z;
-- combinaciones;
-- Specials;
-- Supers.
-
-La distribución exacta todavía está abierta.
+    IDEA APARCADA
+        Posibilidad futura fuera del diseño principal actual.
 
 
 ===============================================================================
-2. LOS 9 REAVERS
+1. IDENTIDAD GENERAL
 ===============================================================================
 
-var(21):
+Raziel tendrá dos modalidades:
+
+    A) ESPADA FÍSICA
+    B) MODO REAVER
+
+La espada física combina arma, puños y patadas. También puede existir fuera de
+la mano: clavada en el suelo, clavada en el rival, volando o caída.
+
+Los Reavers comparten una base corporal, pero sus técnicas exclusivas cambian
+el estilo de combate. La espada y los Reavers forman un solo sistema:
+
+- perder o colocar la espada permite usar Reavers;
+- algunos Reavers aprovechan la grieta de la espada clavada;
+- Spirit interactúa con la espada clavada en el rival;
+- recuperar la espada devuelve a Raziel a la modalidad física.
+
+
+===============================================================================
+2. MODALIDAD: ESPADA FÍSICA
+===============================================================================
+
+-------------------------------------------------------------------------------
+2.1 COMBATE
+-------------------------------------------------------------------------------
+
+El moveset combinará:
+
+- tajos con una o ambas manos;
+- ataques altos y bajos;
+- golpes con el mango;
+- puñetazos y patadas;
+- combinaciones de espada y cuerpo;
+- ataques de pie, agachados y aéreos.
+
+Debe sentirse contundente, pero vulnerable porque Raziel puede perder el arma.
+
+
+-------------------------------------------------------------------------------
+2.2 PÉRDIDA AUTOMÁTICA AL RECIBIR UN GOLPE
+-------------------------------------------------------------------------------
+
+Cuando Raziel tiene la espada y recibe un golpe válido:
+
+1. suelta la espada;
+2. la espada cae al escenario;
+3. Raziel pasa al modo Reaver;
+4. Spectral queda disponible si no tiene energía.
+
+La espada caída:
+
+- no carga energía;
+- no produce grieta;
+- no activa beneficios elementales;
+- no protege ni causa efectos;
+- solamente puede recuperarse.
+
+Debe diferenciarse de la espada clavada en el suelo.
+
+
+-------------------------------------------------------------------------------
+2.3 ESPADA CLAVADA EN EL SUELO
+-------------------------------------------------------------------------------
+
+Raziel puede clavar voluntariamente la espada:
+
+- aparece la grieta;
+- el arma permanece como objeto independiente;
+- Raziel entra al modo Reaver;
+- puede alejarse, luchar y volver para desclavarla.
+
+Solamente aprovechan la grieta:
+
+    Fire
+    Water
+    Earth
+    Dark
+
+No reciben beneficio de suelo:
+
+    Spectral
+    Air
+    Lightning
+    Light
+    Spirit
+
+
+-------------------------------------------------------------------------------
+2.4 ESPADA CLAVADA EN EL OPONENTE
+-------------------------------------------------------------------------------
+
+Raziel puede clavar o lanzar la espada contra el rival.
+
+Mientras permanece clavada:
+
+- Raziel combate con Reavers;
+- la espada continúa atravesando visualmente al oponente;
+- Raziel puede acercarse para recuperarla.
+
+Al desclavarla:
+
+- ejecuta un golpe de extracción;
+- puede golpear y mandar al rival hacia atrás;
+- recupera la modalidad de espada.
+
+Spirit añade recuperación de vida a esta acción.
+
+
+-------------------------------------------------------------------------------
+2.5 RECUPERACIÓN
+-------------------------------------------------------------------------------
+
+Comando conceptual:
+
+    Y + Z
+
+Casos:
+
+A) Clavada en el suelo
+    Raziel se acerca y la desclava.
+
+B) Caída
+    Raziel la recoge sin bonificación.
+
+C) Clavada en el rival
+    La extrae, golpea y aleja al enemigo.
+
+Y+Z debe tener prioridad sobre Y individual y Z individual.
+
+
+===============================================================================
+3. SISTEMA DE ENERGÍA REAVER
+===============================================================================
+
+-------------------------------------------------------------------------------
+3.1 REGLA FUNDAMENTAL
+-------------------------------------------------------------------------------
+
+No existe regeneración pasiva gratuita.
+
+La barra no sube por esperar, caminar, defender o mantener un Reaver activo.
+
+Fuente normal:
+
+    conectar golpes contra el oponente.
+
+Excepciones activas:
+
+- Earth recupera energía al retirar una espada que permaneció clavada el tiempo
+  mínimo;
+- Spirit puede concentrarse para cargar, quedando vulnerable;
+- Spirit puede convertir determinados proyectiles absorbidos en energía.
+
+
+-------------------------------------------------------------------------------
+3.2 GANANCIA Y GASTO
+-------------------------------------------------------------------------------
+
+ATAQUE COMÚN QUE CONECTA
+    genera un poco de energía.
+
+ATAQUE POTENCIADO QUE FALLA
+    consume energía y no recupera nada.
+
+ATAQUE POTENCIADO BLOQUEADO
+    consume energía; la ganancia será nula o mínima.
+
+ATAQUE POTENCIADO QUE CONECTA
+    paga su coste y recibe la ganancia del impacto. El resultado neto depende
+    de la técnica.
+
+Esto recompensa la precisión y castiga lanzar poderes sin pensar.
+
+
+-------------------------------------------------------------------------------
+3.3 CONSUMO SEGÚN REAVER
+-------------------------------------------------------------------------------
+
+Spectral:
+
+- consume lentamente cuando existe energía;
+- es el de menor consumo;
+- funciona con 0 %;
+- al llegar a 0 % continúa activo sin potenciación.
+
+Los otros ocho:
+
+- requieren al menos 10 % para activarse;
+- consumen más rápido que Spectral;
+- sus técnicas exclusivas añaden costes;
+- no pueden seleccionarse por debajo del mínimo.
+
+DETALLE PENDIENTE:
+
+Probar si al agotar la barra deben regresar automáticamente a Spectral.
+
+
+===============================================================================
+4. CONTROLES OBJETIVO DEL MODO REAVER
+===============================================================================
+
+    A = ataque común
+    B = ataque común
+    C = ataque común
+    X = técnica exclusiva
+    Y = técnica exclusiva
+    Z = siguiente Reaver
+    Y + Z = espada, cuando sea accesible
+
+A/B/C comparten:
+
+- puños;
+- patadas;
+- garras;
+- cadenas corporales;
+- ataques agachados y aéreos.
+
+X/Y, direcciones y comandos especiales contienen la identidad elemental.
+
+
+===============================================================================
+5. ORDEN DE LOS NUEVE REAVERS
+===============================================================================
 
     0 = Spectral
     1 = Fire
@@ -116,455 +268,470 @@ var(21):
     7 = Dark
     8 = Spirit
 
-El ciclo con Z ya está implementado en el sistema actual.
+Material no se trata como un décimo Reaver. En este proyecto pertenece al mismo
+concepto base de Spectral.
 
-Lo pendiente es convertir cada valor en un Reaver jugable completo.
+
+===============================================================================
+6. SPECTRAL REAVER
+===============================================================================
+
+Rol:
+
+    Reaver predeterminado y seguro.
+
+Reglas:
+
+- funciona con 0 %;
+- no requiere mínimo de activación;
+- consume más lentamente;
+- no utiliza proyectiles;
+- no interactúa con la espada clavada;
+- azul y verde son el mismo Reaver lógico.
+
+Sin energía:
+
+- conserva A/B/C;
+- causa daño normal;
+- los impactos generan energía.
+
+Con energía:
+
+- los golpes se vuelven ligeramente más fuertes;
+- cada golpe potenciado consume un poco;
+- fallar también conserva el coste.
+
+X/Y deben permanecer como técnicas de corta distancia. Movimientos pendientes.
 
 
+===============================================================================
+7. FIRE REAVER
+===============================================================================
+
+Rol:
+
+    presión ofensiva, fuego y daño continuo.
+
+Poderes:
+
+- incendiar mediante golpes;
+- bolas de fuego;
+- lanzallamas;
+- explosiones;
+- erupción volcánica desde la grieta.
+
+RESONANCIA DE SUELO — ERUPCIÓN VOLCÁNICA
+
+Con la espada clavada y Fire activo:
+
+- brota lava desde la grieta;
+- sale fuego vertical;
+- se expulsan rocas encendidas;
+- puede levantar e incendiar al rival.
+
+No debe repetirse constantemente. Consumirá energía y tendrá preparación o
+enfriamiento. Valores pendientes.
+
+
+===============================================================================
+8. AIR REAVER
+===============================================================================
+
+Rol:
+
+    posición, movilidad y combos aéreos.
+
+Poderes:
+
+- empujar;
+- atraer;
+- levantar temporalmente con un remolino;
+- cancelar el remolino para dejar caer al rival;
+- continuar combos aéreos;
+- aumentar moderadamente la velocidad;
+- hacer a Raziel ligeramente más liviano.
+
+Contra un rival ejecutando un especial, determinados ataques de Air pueden
+empujarlo con más fuerza. No debe cancelar indiscriminadamente Supers, armadura
+o invulnerabilidad.
+
+Air no interactúa con la espada clavada.
+
+
+===============================================================================
+9. WATER REAVER
+===============================================================================
+
+Rol:
+
+    congelación temporal, defensa y control de espacio.
+
+Poderes:
+
+- proyectiles que congelan temporalmente, al estilo de Sub-Zero;
+- ola amplia o tsunami;
+- chorro de agua continuo, similar al de Squirtle;
+- barrera alta creada por el propio Reaver;
+- minibarrera nacida desde la grieta.
+
+BARRERA PRINCIPAL DEL REAVER
+
+- es más alta;
+- consume energía;
+- puede romperse por daño;
+- Raziel puede reventarla voluntariamente;
+- al reventar desprende hielo que causa daño.
+
+RESONANCIA DE SUELO — MINIBARRERA
+
+Desde la grieta sale agua y se congela.
+
+- no congela ni daña al rival;
+- es pequeña, rompible y temporal;
+- puede saltarse;
+- estorba y protege;
+- puede encerrar momentáneamente cerca de una esquina, pero siempre debe poder
+  saltarse o romperse.
+
+
+===============================================================================
+10. EARTH REAVER
+===============================================================================
+
+Rol:
+
+    control terrestre, golpes pesados, resistencia y energía.
+
+Poderes:
+
+- resistencia ligeramente mayor;
+- sismos que hacen tropezar a distancia;
+- el rival puede evitarlos saltando;
+- golpes fuertes al suelo que obligan a saltar;
+- levantar rocas o concreto a corta distancia, inspirado en Hulk;
+- expulsar rocas desde el suelo.
+
+RESONANCIA DE SUELO — ORBE TERRESTRE
+
+Mientras la espada está clavada y Earth activo, cada ocho segundos:
+
+1. la grieta genera energía terrestre;
+2. orbes viajan desde la espada hasta Raziel;
+3. Raziel recibe una carga;
+4. puede disparar un proyectil de tierra potente.
+
+El proyectil:
+
+- no consume energía;
+- espera el siguiente ciclo de ocho segundos;
+- no persigue al rival;
+- puede bloquearse o esquivarse.
+
+Recomendación: almacenar solamente una carga pendiente.
+
+ENERGÍA AL DESCLAVAR
+
+Con Earth activo, retirar la espada concede bastante energía solamente si:
+
+- estuvo clavada al menos ocho segundos;
+- se completó un ciclo real;
+- la carga terrestre no fue obtenida mediante clavar y retirar rápidamente.
+
+Debe existir un máximo de ciclos acumulables. Cantidad pendiente de balance.
+
+
+===============================================================================
+11. LIGHTNING REAVER
+===============================================================================
+
+Rol:
+
+    electricidad, interrupción y parálisis.
+
+Poderes:
+
+- proyectiles eléctricos;
+- rayos y relámpagos;
+- electrocutar y aturdir;
+- golpe al suelo con onda eléctrica horizontal;
+- escudo eléctrico temporal.
+
+Escudo:
+
+- electrocuta a quien golpee físicamente a Raziel;
+- no refleja ni absorbe proyectiles;
+- dura poco;
+- consume energía.
+
+Lightning no utiliza la espada como pararrayos ni aprovecha la grieta.
+
+
+===============================================================================
+12. LIGHT REAVER
+===============================================================================
+
+Rol:
+
+    fluidez, alcance y aturdimiento luminoso.
+
+Poderes:
+
+- ráfagas de luz que aturden sin daño;
+- proyectiles de luz;
+- cortes luminosos;
+- mayor cantidad de proyectiles;
+- ataques más largos y fluidos;
+- más animaciones y cadenas exclusivas.
+
+Las ráfagas de aturdimiento no dañan. Los cortes y proyectiles ofensivos sí.
+
+Light no cura, no crea faros y no interactúa con la espada clavada.
+
+
+===============================================================================
+13. DARK REAVER
+===============================================================================
+
+Rol:
+
+    ocultamiento, presión, sombras y control impredecible.
+
+Poderes:
+
+- oscurecer el escenario;
+- proyectiles oscuros lentos seguidos por rápidos;
+- ocultarlos parcialmente contra el fondo oscuro;
+- agujeros negros;
+- convertirse en sombra;
+- teletransportarse detrás del rival.
+
+La pelea y la interfaz deben seguir siendo legibles.
+
+RESONANCIA DE SUELO — GRIETA OSCURA
+
+A) Proyectiles oscuros
+    Salen desde la posición real de la espada.
+
+B) Brazo con garras
+    Un brazo negro emerge, apoya la mano, araña el suelo hacia adelante y
+    desaparece dentro de la grieta.
+
+El brazo:
+
+- nace siempre desde la espada;
+- recorre distancia limitada;
+- puede golpear, derribar o empujar;
+- no aparece automáticamente debajo del rival.
+
+Coste y enfriamiento pendientes.
+
+
+===============================================================================
+14. SPIRIT REAVER
+===============================================================================
+
+Rol:
+
+    absorción de vida, energía y almas.
+
+Poderes:
+
+- carga manual de energía;
+- vida al extraer la espada del rival;
+- agarres que roban vida;
+- absorción contra un rival derribado, inspirada en Shang Tsung;
+- proyectiles-alma en zigzag con persecución parcial;
+- absorción de proyectiles para convertirlos en energía.
+
+Spirit no interactúa con la espada clavada en el suelo.
+
+CARGA MANUAL
+
+- postura similar a cargar ki;
+- Raziel permanece quieto;
+- acumula energía mientras mantiene la acción;
+- no recupera vida;
+- queda vulnerable;
+- un golpe interrumpe la carga.
+
+ESPADA CLAVADA EN EL RIVAL
+
+Al extraerla con Spirit activo:
+
+- ocurre el golpe y retroceso normal;
+- Raziel roba esencia;
+- recupera bastante vida;
+- la curación ocurre una vez por clavada exitosa.
+
+La recompensa es alta porque exige acertar, combatir sin espada, acercarse y
+completar la extracción.
+
+ROBO DIRECTO
+
+A) Agarre
+    roba una cantidad moderada.
+
+B) Rival derribado
+    extrae parte del alma desde el suelo.
+
+Ambas curan menos que desclavar la espada.
+
+ABSORCIÓN DE PROYECTILES
+
+Convierte proyectiles compatibles en energía. Deben definirse la ventana, los
+tipos absorbibles, el riesgo y las excepciones para Supers.
+
+
+===============================================================================
+15. MATRIZ DE INTERACCIÓN CON LA ESPADA
+===============================================================================
+
+Reaver       Espada clavada en suelo            Espada clavada en rival
 -------------------------------------------------------------------------------
-DISTRIBUCIÓN DE ARCHIVOS
--------------------------------------------------------------------------------
+Spectral     Sin beneficio                       Golpe normal al extraer
+Fire         Erupción de lava y rocas            Golpe normal al extraer
+Air          Sin beneficio                       Golpe normal al extraer
+Water        Minibarrera defensiva                Golpe normal al extraer
+Earth        Proyectil y energía al retirar       Golpe normal al extraer
+Lightning    Sin beneficio                       Golpe normal al extraer
+Light        Sin beneficio                       Golpe normal al extraer
+Dark         Proyectiles o garra                  Golpe normal al extraer
+Spirit       Sin beneficio                       Golpe + recuperación de vida
+
+Espada caída:
+
+    ningún beneficio para ningún Reaver.
+
+
+===============================================================================
+16. REGLAS DE BALANCE
+===============================================================================
+
+- No existe energía pasiva automática.
+- Los golpes deben conectar para generar la fuente normal.
+- Fallar un ataque potenciado mantiene su coste.
+- Spectral funciona con 0 % y consume más lentamente.
+- Los otros Reavers requieren 10 %.
+- La espada caída no genera recursos.
+- La grieta solamente beneficia a Fire, Water, Earth y Dark.
+- Earth respeta ciclos reales de ocho segundos.
+- Spirit carga quedando vulnerable.
+- Spirit cura mucho con espada; los robos directos curan menos.
+- Water no congela ni daña con la minibarrera.
+- Light puede aturdir sin daño con ráfagas específicas.
+- Lightning castiga contacto físico, no proyectiles.
+- Air no cancela indiscriminadamente Supers.
+- Dark oscurece sin volver ilegible la pelea.
+
+
+===============================================================================
+17. VARIABLES Y ARQUITECTURA RESERVADA
+===============================================================================
+
+var(20) = estado de espada
+
+    0 = equipada
+    1 = clavada en suelo
+    2 = lanzada / volando
+    3 = caída
+
+var(21) = Reaver activo, 0..8
+
+var(22) = carga o recurso relacionado con la espada
+
+La espada clavada en el rival puede requerir Helper, State propio o ampliación
+del modelo. No cambiar var(20) sin revisar la arquitectura real.
+
+Distribución:
 
 reavers_1.cns
-    Spectral
-    Fire
-    Air
+    Spectral, Fire, Air
 
 reavers_2.cns
-    Water
-    Earth
-    Lightning
+    Water, Earth, Lightning
 
 reavers_3.cns
-    Light
-    Dark
-    Spirit
-
-
--------------------------------------------------------------------------------
-RANGOS RESERVADOS
--------------------------------------------------------------------------------
-
-3000-3099 Spectral
-3100-3199 Fire
-3200-3299 Air
-
-3300-3399 Water
-3400-3499 Earth
-3500-3599 Lightning
-
-3600-3699 Light
-3700-3799 Dark
-3800-3899 Spirit
-
-
-===============================================================================
-3. SPECTRAL
-===============================================================================
-
-Spectral ya tiene una primera integración visual global.
-
-Estado:
-
-    var(21)=0
-
-Dos apariencias:
-
-    Azul
-        palettes 1 / 3
-
-    Verde
-        palettes 2 / 4
-
-Son el mismo Reaver lógico.
-
-YA EXISTE:
-- Stand visual.
-- Walk visual.
-- Crouch visual.
-- Stand -> Crouch visual.
-- Crouch -> Stand visual.
-
-FUTURO:
-- Reaver durante Jump.
-- Reaver durante ataques.
-- FX de activación.
-- Feedback de cambio.
-- Ataques propios de Spectral.
-- Specials.
-- Supers.
-
-
-===============================================================================
-4. ESPADA CLAVADA — CARGA / ABSORCIÓN
-===============================================================================
-
-La espada ya puede permanecer físicamente clavada en el escenario.
-
-Idea futura:
-
-Mientras permanece clavada podría absorber:
-
-- energía;
-- poder;
-- almas;
-- recurso.
-
-Variable reservada:
-
-    var(22)
-
-Posibles efectos al recuperarla:
-
-- aumentar daño;
-- aumentar alcance;
-- potenciar un ataque;
-- aplicar un buff temporal;
-- cambiar FX;
-- habilitar propiedades especiales.
-
-Pendiente:
-- fórmula;
-- máximo;
-- duración;
-- balance;
-- feedback visual.
-
-
-===============================================================================
-5. RECUPERACIÓN DE ESPADA — MEJORAS FUTURAS
-===============================================================================
-
-La restricción básica de proximidad YA está implementada.
-
-Condición actual:
-
-    Helper 6500 existe
-    +
-    Helper State 7010
-    +
-    distancia horizontal <= 20
-
-Ideas para mejorar la recuperación:
-
-- Autoalinear ligeramente a Raziel con la espada.
-- Girar automáticamente a Raziel si llega desde el lado contrario.
-- Añadir un pequeño snap de posición antes de Action 1006.
-- Crear feedback si intenta recogerla estando demasiado lejos.
-- Diferenciar recuperación de espada clavada y espada caída.
-- Balancear la distancia definitiva.
-
-
-===============================================================================
-6. LANZAR LA ESPADA
-===============================================================================
-
-Segunda forma futura de separarse de la espada:
-
-    LANZAMIENTO
-
-Estados ya reservados:
-
-    var(20)=2
-        lanzada / volando
-
-    var(20)=3
-        caída en el suelo
-
-Posibles casos:
-
-CASO 1 — IMPACTA
-- causa daño;
-- después puede clavarse;
-- podría comenzar a cargar energía.
-
-CASO 2 — ES BLOQUEADA
-- no debería clavarse directamente;
-- puede rebotar;
-- puede caer.
-
-CASO 3 — FALLA
-- continúa trayectoria;
-- cae;
-- queda disponible para recuperación.
-
-weapon.cns debe seguir siendo el dueño lógico de la espada independiente.
-
-
-===============================================================================
-7. MOVILIDAD CON ESPADA
-===============================================================================
-
-YA EXISTE:
-
-    Action 1000 = Stand
-    Action 1010 = Walk Forward
-    Action 1015 = Walk Back
-    Action 8    = Turn
-
-SIGUIENTE TANDA:
-
-- Stand -> Crouch.
-- Crouch.
-- Crouch -> Stand.
-- Jump Start.
-- Jump neutral.
-- Jump forward.
-- Jump back.
-- Peak / Fall.
-- Landing.
-- Run / Dash.
-- Guard.
-- GetHit.
-
-Principio de implementación:
-
-Conservar States comunes siempre que sea posible y elegir animación según
-var(20), evitando duplicar física innecesariamente.
-
-
-===============================================================================
-8. ATAQUES CON ESPADA
-===============================================================================
-
-La forma con espada debe terminar teniendo ataques propios.
-
-Rangos propuestos:
-
-    1200-1299
-        ataques de pie
-
-    1400-1499
-        ataques agachado
-
-    1600-1699
-        ataques aéreos
-
-El moveset debería sentirse diferente al corporal, no como los mismos ataques
-con una espada dibujada.
-
-
-===============================================================================
-9. ATAQUES DE REAVER
-===============================================================================
-
-Como Z ahora cambia el Reaver, el diseño anterior de usar Y y Z como dos ataques
-simples debe revisarse.
-
-Posible dirección:
-
-    Y
-        ataque principal del Reaver
-
-    Z
-        siguiente Reaver
-
-    dirección + Y
-        técnica secundaria
-
-    QCF + Y / QCF + Z
-        Specials
-
-    otros motions
-        técnicas avanzadas
-
-Esto es todavía diseño futuro.
-
-
-===============================================================================
-10. FEEDBACK DEL CAMBIO DE REAVER
-===============================================================================
-
-Ideas:
-
-- símbolo del elemento;
-- sonido;
-- destello;
-- aura;
-- nombre corto;
-- transición de color;
-- Helper visual;
-- pequeña animación exclusiva.
-
-Debe evitarse una transición que interrumpa demasiado el combate.
-
-
-===============================================================================
-11. IDEAS MUGEN LABS
-===============================================================================
-
--------------------------------------------------------------------------------
-DUAL BLADES RAZIEL
--------------------------------------------------------------------------------
-
-Posible modo de dos espadas / dos Reavers.
-
-Ideas:
-- presión;
-- combos aéreos;
-- estilo agresivo.
-
-No implementado.
-
-
--------------------------------------------------------------------------------
-EVOLUCIÓN DE PODER
--------------------------------------------------------------------------------
-
-Raziel podría crecer durante el combate:
-
-    Nivel 1
-    Nivel 2
-    Nivel 3
-    Nivel 4
-
-Posibles beneficios:
-- daño;
-- velocidad;
-- nuevas técnicas;
-- nuevas propiedades.
-
-Debe existir riesgo/recompensa.
-
-
--------------------------------------------------------------------------------
-REAVER CLAVADA / ONDAS DE ALMA
--------------------------------------------------------------------------------
-
-La espada clavada podría generar:
-
-- ondas expansivas;
-- control de espacio;
-- castigos;
-- absorción de energía;
-- zonas de peligro.
-
-El Helper actual puede servir como base.
-
-
--------------------------------------------------------------------------------
-FASE ESPECTRAL
--------------------------------------------------------------------------------
-
-Posible transformación temporal:
-
-- evasión;
-- atravesar ciertos proyectiles;
-- movilidad especial;
-- duración limitada;
-- coste de recurso.
-
-
--------------------------------------------------------------------------------
-ALMAS ABSORBIDAS
--------------------------------------------------------------------------------
-
-Raziel podría absorber el alma del rival y obtener temporalmente:
-
-- una propiedad;
-- un movimiento;
-- un Super;
-- una ventaja especial.
-
-Mecánica compleja.
-
-
--------------------------------------------------------------------------------
-MODO DEVORADOR
--------------------------------------------------------------------------------
-
-Posible modo temporal:
-
-- más daño;
-- más alcance;
-- técnicas exclusivas;
-- alto consumo;
-- duración corta.
-
-
-===============================================================================
-12. OTRAS IDEAS FUTURAS
-===============================================================================
-
-- Raziel Vampiro.
-- Glide system.
-- Mayor movilidad aérea.
-- Specials.
-- Supers.
-- IA completa.
-- Cinemáticas.
-- Intro / endings adicionales.
-- FX avanzados.
-- Sistema de almas.
-- Efectos por carga de espada.
-- Diferentes niveles de carga.
-- Balance competitivo posterior.
-
-
-===============================================================================
-13. REFERENCIA: DAVE RATTLZ
-===============================================================================
-
-Archivos antiguos estudiados como referencia:
-
-- Raziel.cns
-- Reavers.cns
-- Reaver Spells.cns
-- Specials.cns
-- Helpers.cns
-- Raziel.cmd
-- common1.cns personalizado
-
-Puntos útiles:
-- variables para Reavers;
-- Helpers;
-- separación de lógica;
-- símbolos y FX;
-- integración de poderes.
-
-Decisión actual:
-
-NO copiar su common1 personalizado.
-
-Se mantiene:
-
-    stcommon=common1.cns
-
-y se sobrescriben solamente los States necesarios.
-
-
-===============================================================================
-14. PRINCIPIO DE ARQUITECTURA
-===============================================================================
+    Light, Dark, Spirit
+
+Rangos:
+
+    3000-3099 Spectral
+    3100-3199 Fire
+    3200-3299 Air
+    3300-3399 Water
+    3400-3499 Earth
+    3500-3599 Lightning
+    3600-3699 Light
+    3700-3799 Dark
+    3800-3899 Spirit
+
+Separación:
 
 CORE
-    cómo existe y funciona Raziel globalmente
+    estado global y movimiento;
 
 COMBAT
-    cómo pelea y cómo funciona la espada física
+    espada y combate corporal;
 
 REAVERS
-    qué poderes aporta el Reaver activo
-
-Evitar:
-- archivos gigantes sin necesidad;
-- fragmentación excesiva;
-- cambiar el significado de variables ya acordadas.
+    energía, elementos y técnicas exclusivas.
 
 
 ===============================================================================
-15. PUNTO DE CONTINUACIÓN IDEAL
+18. DETALLES ABIERTOS
 ===============================================================================
 
-1. Completar Crouch con espada.
-2. Completar Jump con espada.
-3. Completar Run / Dash con espada.
-4. Crear normales y combos de espada.
-5. Mejorar recuperación visual / alineación.
-6. Implementar lanzamiento.
-7. Implementar carga.
-8. Desarrollar los ocho Reavers restantes.
-9. Specials / Supers.
-10. IA y balance.
+- daño y costes exactos;
+- consumo por Reaver;
+- energía obtenida por impacto;
+- ganancia al bloquear;
+- retorno automático a Spectral al llegar a 0 %;
+- almacenamiento Earth;
+- energía recibida al desclavar con Earth;
+- duración de barreras Water;
+- enfriamiento Fire;
+- límites de teletransporte Dark;
+- proyectiles absorbibles por Spirit;
+- curación de Spirit;
+- prioridad de Air contra Specials/Supers;
+- duración del escudo Lightning;
+- duración del oscurecimiento Dark;
+- comandos definitivos de X/Y.
 
-Este orden es una guía, no una obligación.
+
+===============================================================================
+19. IDEAS APARCADAS DEL LABS ANTERIOR
+===============================================================================
+
+- Dual Blades Raziel;
+- evolución por niveles;
+- fase espectral temporal;
+- copiar propiedades al absorber almas;
+- Modo Devorador;
+- Raziel Vampiro;
+- Glide ampliado;
+- intros, endings y cinemáticas.
+
+
+===============================================================================
+20. ORDEN RECOMENDADO
+===============================================================================
+
+1. Terminar movilidad y defensa con espada.
+2. Completar ataques de espada, puño y patada.
+3. Consolidar espada caída, volando, clavada en suelo y en rival.
+4. Implementar energía y ganancia por impacto.
+5. Implementar Spectral como referencia.
+6. Crear A/B/C compartidos.
+7. Crear X/Y exclusivos.
+8. Fire y erupción.
+9. Air y control aéreo.
+10. Water y sus dos barreras.
+11. Earth y ciclo de ocho segundos.
+12. Lightning y escudo.
+13. Light y cadenas fluidas.
+14. Dark y grieta.
+15. Spirit, curación y absorción.
+16. Specials, Supers, balance, compatibilidad e IA.
+
+El orden puede cambiar según sprites y animaciones disponibles.

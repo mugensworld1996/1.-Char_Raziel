@@ -287,6 +287,13 @@ name = "a"
 command = a
 time = 1
 
+; Un toque ligeramente anticipado tambien puede enlazar las patadas del Reaver.
+[Command]
+name = "reaver_combo_a"
+command = a
+time = 1
+buffer.time = 4
+
 [Command]
 name = "b"
 command = b
@@ -544,6 +551,52 @@ triggerall = Abs(Helper(6500), Pos X - Pos X) <= 20
 
 trigger1 = 1
 
+;==============================================================================
+; C CON ESPADA: 1206 -> 1207, atras+C -> 1212, adelante+C -> 1213.
+;==============================================================================
+[State -1, Espada launcher atras C]
+type = ChangeState
+triggerall = var(20) = 0 && StateType = S && Ctrl
+triggerall = command != "sword_switch" && command != "holddown" && command != "holdup"
+trigger1 = command = "back_c"
+value = 1212
+
+[State -1, Espada golpe descendente adelante C]
+type = ChangeState
+triggerall = var(20) = 0 && StateType = S && Ctrl
+triggerall = command != "sword_switch" && command != "holddown" && command != "holdup"
+trigger1 = command = "fwd_c"
+value = 1213
+
+[State -1, Espada primer corte C]
+type = ChangeState
+triggerall = var(20) = 0 && StateType = S && Ctrl
+triggerall = command != "sword_switch"
+triggerall = command != "holdback" && command != "holdfwd"
+triggerall = command != "holddown" && command != "holdup"
+trigger1 = command = "c"
+value = 1206
+
+; Guardar un NUEVO toque de C, no repetir por mantener el boton.
+; Se registra tambien durante hitpause. El State 1206 decide si hubo acierto.
+[State -1, Guardar segundo toque C]
+type = VarSet
+triggerall = var(20) = 0 && StateNo = 1206 && Anim = 1206
+triggerall = var(28) = 1
+trigger1 = command = "hold_c"
+v = 28
+value = 2
+ignorehitpause = 1
+
+[State -1, Habilitar segundo toque al soltar C]
+type = VarSet
+triggerall = var(20) = 0 && StateNo = 1206 && Anim = 1206
+triggerall = var(28) = 0
+trigger1 = command != "hold_c"
+v = 28
+value = 1
+ignorehitpause = 1
+
 ; Z se interpreta segun la direccion solo con la espada en la mano.
 ; Adelante es relativo a Raziel (holdfwd). Y+Z conserva el cambio de modo.
 [State -1, Ataques de espada de pie]
@@ -553,6 +606,53 @@ triggerall = command != "sword_switch"
 triggerall = command != "holdback" && command != "holddown" && command != "holdup"
 trigger1 = command = "z"
 value = ifelse(command = "holdfwd", 1210, 1200)
+
+[State -1, Estocada con giro]
+type = ChangeState
+triggerall = var(20) = 0 && StateType = S && Ctrl
+triggerall = command != "sword_switch" && command != "holddown"
+trigger1 = command = "b"
+value = 1205
+
+; A de pie con la espada fisica: un toque por corte.
+[State -1, Primer corte con A]
+type = ChangeState
+triggerall = var(20) = 0 && StateType = S && Ctrl
+triggerall = command != "sword_switch" && command != "holddown"
+trigger1 = command = "a"
+value = 1201
+
+; Cada pulsacion nueva pide un corte mas, hasta 1204. Se pueden adelantar
+; los toques durante la animacion o la pausa de impacto.
+[State -1, Guardar A para el siguiente corte]
+type = VarAdd
+triggerall = var(20) = 0 && StateType = S
+triggerall = StateNo = [1201,1203]
+triggerall = Anim = StateNo
+triggerall = var(26) < 1204 && var(27) = 0
+triggerall = command != "sword_switch"
+trigger1 = command = "hold_a"
+v = 26
+value = 1
+ignorehitpause = 1
+
+[State -1, Recordar si A sigue pulsado]
+type = VarSet
+trigger1 = StateNo = [1201,1203]
+v = 27
+value = (command = "hold_a")
+ignorehitpause = 1
+
+[State -1, Enlazar el siguiente corte con A]
+type = ChangeState
+triggerall = var(20) = 0 && StateType = S
+triggerall = StateNo = [1201,1203]
+triggerall = Anim = StateNo
+triggerall = var(26) > StateNo
+trigger1 = MoveContact
+trigger2 = StateNo != 1203 && AnimElemTime(12) >= 0
+trigger3 = StateNo = 1203 && AnimElemTime(14) >= 2
+value = StateNo + 1
 
 ;==============================================================================
 ; CAMBIO DE REAVER
@@ -604,7 +704,7 @@ triggerall = var(20) != 0
 value = 255
 triggerall = stateno = 230
 triggerall = movecontact
-trigger1 = command = "a"
+trigger1 = command = "reaver_combo_a"
 
 [State -1, Combo 3D]
 type = ChangeState
@@ -612,7 +712,7 @@ triggerall = var(20) != 0
 value = 260
 triggerall = stateno = 255
 triggerall = movecontact
-trigger1 = command = "a"
+trigger1 = command = "reaver_combo_a"
 
 [State -1, Combo 2E]
 type = ChangeState
@@ -693,30 +793,6 @@ value = 265
 triggerall = stateno = 200
 triggerall = movecontact
 trigger1 = command = "c"
-
-;=========================
-; 1D -> 2D
-;=========================
-
-[State -1, Combo 2D]
-type = ChangeState
-triggerall = var(20) != 0
-value = 255
-triggerall = stateno = 230
-triggerall = movecontact
-trigger1 = command = "a"
-
-;=========================
-; 2D -> 3D
-;=========================
-
-[State -1, Combo 3D]
-type = ChangeState
-triggerall = var(20) != 0
-value = 260
-triggerall = stateno = 255
-triggerall = movecontact
-trigger1 = command = "a"
 
 ;=========================
 ; 1E -> 2E
