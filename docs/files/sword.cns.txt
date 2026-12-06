@@ -451,7 +451,7 @@ value = 0
 ctrl = 1
 
 ;==============================================================================
-; 1207 - Seguimiento con C. PREVIA VISUAL SIN PROYECTIL.
+; 1207 - Seguimiento con C. ONDA DE ENERGIA MULTIIMPACTO.
 ;==============================================================================
 [Statedef 1207]
 type = S
@@ -462,29 +462,64 @@ ctrl = 0
 velset = 0,0
 sprpriority = 2
 
-; ONDA 1208 - PRUEBA VISUAL ESTATICA (sin dano ni empuje).
-; Aparece en el elemento 8 de Action 1207 (sprite 1037,7).
-; Ajustar pos = X,Y y scale = ancho,alto. X positivo = delante.
-; El AIR tiene un cuadro de 200 ticks y Loopstart al final.
-; removetime fijo cubre los 248 ticks de la secuencia de prueba.
-; No usar 6506 ni cambiar var(20): la espada permanece equipada.
-[State 1207, Onda 1208 - calibracion visual]
-type = Explod
+; ONDA 1208 - PROYECTIL MULTIIMPACTO
+; Aparece en el elemento 8 (1037,7). Mantiene la espada equipada.
+; CALIBRACION:
+; velocity = velocidad horizontal,vertical (unidades/tick).
+; projremovetime = tiempo de vida en ticks. 60 ticks ~= 1 segundo.
+; Recorrido aproximado = velocity X * projremovetime.
+; ground.velocity y guard.velocity = empuje al golpear y al bloquear.
+; projmisstime = intervalo minimo entre impactos.
+; Action 1208 tiene 49 cuadros de 1 tick y Loopstart en el ultimo.
+[State 1207, Onda 1208 - proyectil multiimpacto]
+type = Projectile
 triggerall = var(20) = 0
 trigger1 = AnimElem = 8
 persistent = 0
-anim = 1208
-ID = 1208
+projid = 1208
+projanim = 1208
+projhitanim = -1
+projremanim = 6507
+projcancelanim = 6507
+projremove = 0
+projhits = 50
+projmisstime = 5
+projremovetime = 49
+projedgebound = 1000
+projstagebound = 1000
 postype = p1
-pos = 8,-22
-bindtime = 1
-vel = 0,0
+offset = 8,-22
+projscale = 0.26,0.26
+projsprpriority = 5
+velocity = 2,0
 accel = 0,0
-scale = 0.26,0.26
-sprpriority = 5
-removetime = 248
-ownpal = 1
-removeongethit = 0
+
+attr = S, NP
+hitflag = MAF
+guardflag = MA
+damage = 4,0
+getpower = 2,0
+animtype = Light
+hitonce = 0
+pausetime = 0,0
+guard.pausetime = 0,0
+sparkno = -1
+guard.sparkno = -1
+hitsound = 5,1
+guardsound = 6,0
+ground.type = High
+ground.velocity = -3,0
+ground.slidetime = 8
+ground.hittime = 9
+guard.velocity = -3
+guard.slidetime = 8
+guard.hittime = 9
+guard.ctrltime = 8
+air.type = High
+air.velocity = -3,-1
+airguard.velocity = -3,0
+air.hittime = 9
+fall = 0
 
 [State 1207, Fin]
 type = ChangeState

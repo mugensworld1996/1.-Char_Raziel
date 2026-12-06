@@ -418,16 +418,16 @@ triggerall = PalNo = 1 || PalNo = 3
 trigger1 = NumExplod(7006) = 0
 
 ID = 7006
-anim = 7006
+anim = 7001
 
 postype = p1
-pos = -58,-23
+pos = -4,-55
 
 bindtime = -1
 removetime = -1
 
 sprpriority = 4
-scale = 0.20,0.20
+scale = 0.36,0.36
 ownpal = 1
 
 
@@ -453,16 +453,16 @@ triggerall = PalNo = 2 || PalNo = 4
 trigger1 = NumExplod(7106) = 0
 
 ID = 7106
-anim = 7106
+anim = 7101
 
 postype = p1
-pos = -58,-23
+pos = -4,-55
 
 bindtime = -1
 removetime = -1
 
 sprpriority = 4
-scale = 0.20,0.20
+scale = 0.36,0.36
 ownpal = 1
 
 
@@ -477,6 +477,196 @@ trigger4 = !(PalNo = 2 || PalNo = 4)
 ID = 7106
 
 
+;==============================================================================
+; REAVERS ELEMENTALES - CROUCH START (Anim 10)
+; IDs x206 independientes de los Explod de caminar (x201).
+; Mismos ejes, posicion y escala que Spectral Blue (Action 7001).
+;==============================================================================
+
+[State -2, FIRE Reaver CrouchStart]
+type = Explod
+triggerall = var(20) != 0
+triggerall = var(21) = 1
+triggerall = Anim = 10
+trigger1 = NumExplod(7206) = 0
+ID = 7206
+anim = 7201
+postype = p1
+pos = -4,-55
+bindtime = -1
+removetime = -1
+sprpriority = 4
+scale = 0.36,0.36
+ownpal = 1
+
+[State -2, Remove FIRE Reaver CrouchStart]
+type = RemoveExplod
+trigger1 = var(20) = 0
+trigger2 = var(21) != 1
+trigger3 = Anim != 10
+ID = 7206
+
+[State -2, AIR Reaver CrouchStart]
+type = Explod
+triggerall = var(20) != 0
+triggerall = var(21) = 2
+triggerall = Anim = 10
+trigger1 = NumExplod(7306) = 0
+ID = 7306
+anim = 7301
+postype = p1
+pos = -4,-55
+bindtime = -1
+removetime = -1
+sprpriority = 4
+scale = 0.36,0.36
+ownpal = 1
+
+[State -2, Remove AIR Reaver CrouchStart]
+type = RemoveExplod
+trigger1 = var(20) = 0
+trigger2 = var(21) != 2
+trigger3 = Anim != 10
+ID = 7306
+
+[State -2, WATER Reaver CrouchStart]
+type = Explod
+triggerall = var(20) != 0
+triggerall = var(21) = 3
+triggerall = Anim = 10
+trigger1 = NumExplod(7406) = 0
+ID = 7406
+anim = 7401
+postype = p1
+pos = -4,-55
+bindtime = -1
+removetime = -1
+sprpriority = 4
+scale = 0.36,0.36
+ownpal = 1
+
+[State -2, Remove WATER Reaver CrouchStart]
+type = RemoveExplod
+trigger1 = var(20) = 0
+trigger2 = var(21) != 3
+trigger3 = Anim != 10
+ID = 7406
+
+[State -2, EARTH Reaver CrouchStart]
+type = Explod
+triggerall = var(20) != 0
+triggerall = var(21) = 4
+triggerall = Anim = 10
+trigger1 = NumExplod(7506) = 0
+ID = 7506
+anim = 7501
+postype = p1
+pos = -4,-55
+bindtime = -1
+removetime = -1
+sprpriority = 4
+scale = 0.36,0.36
+ownpal = 1
+
+[State -2, Remove EARTH Reaver CrouchStart]
+type = RemoveExplod
+trigger1 = var(20) = 0
+trigger2 = var(21) != 4
+trigger3 = Anim != 10
+ID = 7506
+
+[State -2, LIGHTNING Reaver CrouchStart]
+type = Explod
+triggerall = var(20) != 0
+triggerall = var(21) = 5
+triggerall = Anim = 10
+trigger1 = NumExplod(7606) = 0
+ID = 7606
+anim = 7601
+postype = p1
+pos = -4,-55
+bindtime = -1
+removetime = -1
+sprpriority = 4
+scale = 0.36,0.36
+ownpal = 1
+
+[State -2, Remove LIGHTNING Reaver CrouchStart]
+type = RemoveExplod
+trigger1 = var(20) = 0
+trigger2 = var(21) != 5
+trigger3 = Anim != 10
+ID = 7606
+
+[State -2, LIGHT Reaver CrouchStart]
+type = Explod
+triggerall = var(20) != 0
+triggerall = var(21) = 6
+triggerall = Anim = 10
+trigger1 = NumExplod(7706) = 0
+ID = 7706
+anim = 7701
+postype = p1
+pos = -4,-55
+bindtime = -1
+removetime = -1
+sprpriority = 4
+scale = 0.36,0.36
+ownpal = 1
+
+[State -2, Remove LIGHT Reaver CrouchStart]
+type = RemoveExplod
+trigger1 = var(20) = 0
+trigger2 = var(21) != 6
+trigger3 = Anim != 10
+ID = 7706
+
+[State -2, DARK Reaver CrouchStart]
+type = Explod
+triggerall = var(20) != 0
+triggerall = var(21) = 7
+triggerall = Anim = 10
+trigger1 = NumExplod(7806) = 0
+ID = 7806
+anim = 7801
+postype = p1
+pos = -4,-55
+bindtime = -1
+removetime = -1
+sprpriority = 4
+scale = 0.36,0.36
+ownpal = 1
+
+[State -2, Remove DARK Reaver CrouchStart]
+type = RemoveExplod
+trigger1 = var(20) = 0
+trigger2 = var(21) != 7
+trigger3 = Anim != 10
+ID = 7806
+
+[State -2, SPIRIT Reaver CrouchStart]
+type = Explod
+triggerall = var(20) != 0
+triggerall = var(21) = 8
+triggerall = Anim = 10
+trigger1 = NumExplod(7906) = 0
+ID = 7906
+anim = 7901
+postype = p1
+pos = -4,-55
+bindtime = -1
+removetime = -1
+sprpriority = 4
+scale = 0.36,0.36
+ownpal = 1
+
+[State -2, Remove SPIRIT Reaver CrouchStart]
+type = RemoveExplod
+trigger1 = var(20) = 0
+trigger2 = var(21) != 8
+trigger3 = Anim != 10
+ID = 7906
+
 [State -2, Spectral CrouchEnd Blue]
 type = Explod
 
@@ -489,16 +679,16 @@ triggerall = PalNo = 1 || PalNo = 3
 trigger1 = NumExplod(7007) = 0
 
 ID = 7007
-anim = 7007
+anim = 7002
 
 postype = p1
-pos = -58,-23
+pos = -4,-55
 
 bindtime = -1
 removetime = -1
 
 sprpriority = 4
-scale = 0.20,0.20
+scale = 0.36,0.36
 ownpal = 1
 
 
@@ -672,7 +862,8 @@ ID = 7101
 ; Spectral azul/verde (var(21)=0) conserva el comportamiento anterior.
 ; Los Reavers elementales usan sus propias animaciones 7200..7900,
 ; sin ningun filtro PalNo: funcionan con cualquier paleta/jugador.
-; NOTA: crouch y transiciones elementales pendientes de sus AIR/sprites.
+; NOTA: crouch start (Anim 10) implementado arriba.
+; Crouch estable (Anim 11) y levantarse (Anim 12) elementales pendientes.
 ;==============================================================================
 
 ;------------------------------------------------------------------------------
