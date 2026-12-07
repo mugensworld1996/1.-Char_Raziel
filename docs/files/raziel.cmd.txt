@@ -655,6 +655,27 @@ trigger3 = StateNo = 1203 && AnimElemTime(14) >= 2
 value = StateNo + 1
 
 ;==============================================================================
+; FIRE REAVER - LANZAMIENTO DE FUEGO
+; Adelante + Y
+;==============================================================================
+
+[State -1, Fire Reaver Projectile]
+type = ChangeState
+value = 277
+
+triggerall = var(20) != 0
+triggerall = var(21) = 1
+triggerall = StateType = S
+triggerall = Ctrl
+triggerall = RoundState = 2
+
+triggerall = command != "sword_switch"
+triggerall = command != "holddown"
+triggerall = command != "holdup"
+
+trigger1 = command = "fwd_y"
+
+;==============================================================================
 ; CAMBIO DE REAVER
 ; Solo disponible cuando Raziel NO tiene la espada
 ;==============================================================================
@@ -673,15 +694,16 @@ triggerall = command = "z"
 ; No permitir que Y+Z cambie tambien el Reaver
 triggerall = command != "sword_switch"
 
-; Por ahora solo estando de pie
-triggerall = statetype = S
+; Solo con control, de pie o permaneciendo agachado
 triggerall = ctrl
 
-; No interferir con Throw adelante/atras
-triggerall = command != "holdfwd"
-triggerall = command != "holdback"
+; De pie: no interferir con Throw adelante/atras
+trigger1 = StateType = S
+trigger1 = command != "holdfwd"
+trigger1 = command != "holdback"
 
-trigger1 = 1
+; Agachado: Z cambia Reaver sin levantarse (tambien en diagonal)
+trigger2 = StateNo = 11 && StateType = C && Anim = 11
 
 ;===========================================================================
 ;---------------------------------------------------------------------------
@@ -916,6 +938,8 @@ trigger1 = ctrl
 ; Crouching Strong Punch
 [State -1, Crouching Strong Punch]
 type = ChangeState
+; Deshabilitado: Z agachado se reserva para cambiar de Reaver.
+triggerall = 0
 triggerall = var(20) != 0
 value = 420
 triggerall = command = "z"

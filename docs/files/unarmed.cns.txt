@@ -450,6 +450,62 @@ trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
 
+;==============================================================================
+; 277 - FIRE REAVER: LANZAMIENTO DE FUEGO
+; Solo animacion y efecto del Reaver; proyectil pendiente.
+;==============================================================================
+
+[Statedef 277]
+type = S
+movetype = A
+physics = S
+anim = 277
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+
+; Evitar que el Reaver anterior de pie o caminando se superponga.
+[State 277, Remove Fire Stand]
+type = RemoveExplod
+trigger1 = Time = 0
+ID = 7200
+
+[State 277, Remove Fire Walk]
+type = RemoveExplod
+trigger1 = Time = 0
+ID = 7201
+
+; AJUSTAR POSICION Y ESCALA DEL FIRE REAVER AQUI.
+[State 277, Fire Reaver FX]
+type = Explod
+triggerall = var(20) != 0
+triggerall = var(21) = 1
+triggerall = NumExplod(7208) = 0
+trigger1 = Time = 0
+ID = 7208
+anim = 7208
+postype = p1
+pos = 0,0
+bindtime = -1
+removetime = -1
+sprpriority = 4
+scale = 0.26,0.26
+ownpal = 1
+removeongethit = 1
+
+; Aqui se agregara el Projectile cuando existan los sprites.
+
+[State 277, Remove Fire Reaver FX]
+type = RemoveExplod
+trigger1 = AnimTime = 0
+ID = 7208
+
+[State 277, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
 ;---------------------------------------------------------------------------
 ; Derrota por tiempo. La derrota por KO se presenta en el estado 5150.
 [Statedef 170]

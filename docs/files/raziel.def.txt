@@ -30,5 +30,5 @@ st4=logic/combat/weapon.cns
 ;st7=logic/reavers/reavers_3.cns
 
 [Arcade]
-intro.storyboard=assets/storyboards/intro/intro.def
+intro.storyboard=
 ending.storyboard=

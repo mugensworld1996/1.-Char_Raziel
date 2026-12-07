@@ -6,12 +6,12 @@ Proyecto:
 D:\Cantoral\3. Personal\2. Proyectos\1. Mugen\2. Chars\1. Char_Raziel\Raziel_Char
 
 Generado:
-dom. 06/12/2026 10:32:18.36
+lun. 07/12/2026  2:23:02.03
 
 ============================================================
 
 Listado de rutas de carpetas
-El n£mero de serie del volumen es 0000009B B64D:88B4
+El n£mero de serie del volumen es 000000D1 B64D:88B4
 D:\CANTORAL\3. PERSONAL\2. PROYECTOS\1. MUGEN\2. CHARS\1. CHAR_RAZIEL\RAZIEL_CHAR
 |   raziel.def
 |   
