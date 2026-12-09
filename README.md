@@ -11,7 +11,7 @@
 - **Engine:** MUGEN 1.0
 - **Autor del proyecto:** Mugen's World
 - **Estado:** En desarrollo activo
-- **Versión actual:** Raziel espectral con sistema de Soul Reaver física
+- **Versión actual:** Raziel con Soul Reaver física, nueve variantes visuales de Reaver y combos propios
 
 ---
 
@@ -51,25 +51,31 @@ El objetivo es que ambas formas evolucionen hasta convertirse en estilos de comb
 - La espada solo puede recuperarse cuando su Helper existe y está en el estado de espada clavada.
 - Sistema global de estado de espada mediante `var(20)`.
 - Selector de Reaver mediante `var(21)`.
-- Cambio de Reaver con **Z** cuando Raziel está sin la espada.
+- Cambio de Reaver con **Z** cuando Raziel está sin la espada, de pie o agachado.
 - Spectral Reaver conectado visualmente como modo `var(21)=0`.
 - Spectral azul para palettes 1 y 3.
 - Spectral verde para palettes 2 y 4.
-- Spectral visual en Stand, Walk y transiciones de Crouch.
+- Representación visual de los nueve Reavers en Stand, Walk y Crouch, incluidas las transiciones.
+- Proyectil de fuego del Fire Reaver — **Action 277**, efectos 7208 y 7209.
+- Animaciones propias de Crouch, Jump y Guard con espada física.
+- Corte con espada, cadena de cuatro cortes, estocada múltiple y ataques direccionales.
+- Combo manual de puñetazos y espadazos con X — **States 1220–1226**; requiere nuevas pulsaciones y aciertos para continuar.
+- Deslizamientos en los puñetazos 1223 y 1225 y en la segunda mitad de la estocada múltiple 1205.
+- Lanzamiento de la espada física — **State 1210**; tras consumirse el proyectil, Raziel permanece sin espada hasta el siguiente round.
+- Onda de energía multiimpacto — **Action 1208**.
+- Intro cinematográfica estilo Mortal Kombat X — **Actions 191 y 192**, con secuencias complementarias entre personajes MW compatibles.
+- Ajuste de la separación física de los luchadores para reducir la superposición de las piernas.
 - Moveset corporal heredado todavía disponible.
 - Throws, Taunt, Run y Hop Back heredados.
 
 ### Todavía en desarrollo
 
-- Crouch completo con espada.
-- Jump completo con espada.
 - Run / Dash con espada.
-- Guard y GetHit específicos con espada, si fueran necesarios.
-- Normales y combos propios con espada.
+- Perfeccionamiento de Guard y GetHit específicos con espada.
+- Ampliación y balance de normales y combos propios con espada.
 - Ataques aéreos y agachados con espada.
-- Fire, Air, Water, Earth, Lightning, Light, Dark y Spirit Reaver jugables.
-- Ataques y Specials propios de cada Reaver.
-- Lanzamiento de la espada.
+- Desarrollo completo de las habilidades jugables de los nueve Reavers.
+- Más ataques y Specials propios de cada Reaver.
 - Sistema de carga / absorción de energía de la espada.
 - Specials y Supers definitivos.
 - IA.
@@ -90,13 +96,46 @@ El objetivo es que ambas formas evolucionen hasta convertirse en estilos de comb
 
 **Z**
 
-Disponible cuando Raziel está **sin la espada física**, de pie, con control y sin mantener adelante/atrás.
+Disponible cuando Raziel está **sin la espada física** y tiene control. De pie, no debe mantener adelante/atrás; agachado puede cambiar de Reaver sin levantarse.
 
 El ciclo interno es:
 
 `Spectral → Fire → Air → Water → Earth → Lightning → Light → Dark → Spirit → Spectral`
 
-Actualmente solo **Spectral** tiene representación visual conectada. Los demás modos están reservados para desarrollo posterior.
+Los nueve modos tienen representación visual conectada. **Fire** dispone además de un ataque de proyectil propio; las habilidades específicas restantes continúan en desarrollo.
+
+### Ataques con espada física
+
+| Comando | Ataque |
+| --- | --- |
+| **A** (pulsaciones sucesivas) | Cadena de cuatro cortes (1201–1204). |
+| **B** | Estocada múltiple (1205), con avance durante la segunda mitad. |
+| **C** | Corte (1206); un segundo toque tras acertar enlaza con 1207 y su onda de energía (1208). |
+| **X** (pulsaciones sucesivas) | Combo manual de puñetazos y espadazos (1220–1226). |
+| **Z** | Corte con espada (1200). |
+| **Adelante + Z** | Lanzamiento de la espada física (1210). |
+| **Atrás + C** | Lanzador vertical (1212). |
+| **Adelante + C** | Golpe descendente (1213). |
+
+#### Combo X
+
+`1220 → 1222 → 1223 → 1224 → 1225 → 1226`
+
+- Cada golpe de la cadena requiere una nueva pulsación de X y que el anterior haya acertado; mantener el botón no completa el combo automáticamente.
+- Si el primer golpe falla o es bloqueado, se ejecuta la recuperación 1221. Si no se continúa la cadena, Raziel vuelve a su postura con espada.
+- Los puñetazos 1223 y 1225 incorporan desplazamiento hacia adelante; el último tiene un avance mayor y derribo.
+- La animación 1226 cierra el último golpe y devuelve al personaje a su postura de combate.
+
+### Ataques sin espada física
+
+- Se conserva el moveset corporal.
+- **Adelante + Y**, con Fire Reaver activo: lanzamiento de un proyectil de fuego.
+
+### Intros cinematográficas
+
+Las intros 191 y 192 están diseñadas para complementarse entre personajes MW compatibles, como `mw_raziel` y `mw_mascara`. La identificación depende del nombre interno definido en el archivo `.def`.
+
+Los últimos ajustes de combos y desplazamientos están incorporados en el código y pendientes de validación final de alcance, ritmo y balance dentro del motor.
 
 ---
 
@@ -127,7 +166,7 @@ Interpretación:
 - **COMBAT:** combate corporal, forma con espada y espada física independiente.
 - **REAVERS:** poderes específicos de cada Reaver.
 
-Los archivos `reavers_1.cns`, `reavers_2.cns` y `reavers_3.cns` siguen reservados para la implementación completa de los nueve Reavers.
+Los archivos `reavers_1.cns`, `reavers_2.cns` y `reavers_3.cns` siguen reservados para la implementación completa de los nueve Reavers. Actualmente parte de su lógica visual se gestiona en `system.cns`. Los comandos y enlaces de ataques se definen en `logic/commands/raziel.cmd`; las animaciones y recursos se encuentran en `assets/`.
 
 ---
 
