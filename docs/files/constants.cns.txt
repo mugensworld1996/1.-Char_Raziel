@@ -26,10 +26,10 @@ FloatPersistIndex = 40  ;reset to 0 between rounds or matches. There are 60 int 
 [Size]
 xscale = .26			;Horizontal scaling factor.
 yscale = .26			;Vertical scaling factor.
-ground.back = 18		;Player width (back, ground)
-ground.front = 18		;Player width (front, ground)
-air.back = 12		;Player width (back, air)
-air.front = 12		;Player width (front, air)
+ground.back = 25
+ground.front = 42
+air.back = 12
+air.front = 12
 height = 60			;Height of player (for opponent to jump over)
 attack.dist = 160		;Default attack distance
 proj.attack.dist = 90	;Default attack distance for projectiles

@@ -305,6 +305,11 @@ command = c
 time = 1
 
 [Command]
+name = "hold_x_combo"
+command = /x
+time = 1
+
+[Command]
 name = "x"
 command = x
 time = 1
@@ -606,6 +611,13 @@ triggerall = command != "sword_switch"
 triggerall = command != "holdback" && command != "holddown" && command != "holdup"
 trigger1 = command = "z"
 value = ifelse(command = "holdfwd", 1210, 1200)
+
+[State -1, Combo punos y espada X]
+type = ChangeState
+triggerall = RoundState = 2 && var(20) = 0 && StateType = S && Ctrl
+triggerall = command != "sword_switch" && command != "holddown" && command != "holdup"
+trigger1 = command = "x"
+value = 1220
 
 [State -1, Estocada con giro]
 type = ChangeState
