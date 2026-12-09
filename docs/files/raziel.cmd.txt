@@ -305,6 +305,11 @@ command = c
 time = 1
 
 [Command]
+name = "hold_x_combo"
+command = /x
+time = 1
+
+[Command]
 name = "x"
 command = x
 time = 1

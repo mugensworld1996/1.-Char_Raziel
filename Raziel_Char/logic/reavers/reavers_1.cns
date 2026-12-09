@@ -1,1 +1,109 @@
+; RAZIEL - ATAQUES EXCLUSIVOS: Spectral / Fire / Air
+; Spectral (0): pendiente. Fire (1): State 277. Air (2): pendiente.
+
+;==============================================================================
+; 277 - FIRE REAVER: LANZAMIENTO DE FUEGO
+; Ataque exclusivo de Fire Reaver: animacion, efecto y proyectil.
+;==============================================================================
+
+[Statedef 277]
+type = S
+movetype = A
+physics = S
+anim = 277
+ctrl = 0
+velset = 0,0
+sprpriority = 2
+
+; Evitar que el Reaver anterior de pie o caminando se superponga.
+[State 277, Remove Fire Stand]
+type = RemoveExplod
+trigger1 = Time = 0
+ID = 7200
+
+[State 277, Remove Fire Walk]
+type = RemoveExplod
+trigger1 = Time = 0
+ID = 7201
+
+; AJUSTAR POSICION Y ESCALA DEL FIRE REAVER AQUI.
+[State 277, Fire Reaver FX]
+type = Explod
+triggerall = var(20) != 0
+triggerall = var(21) = 1
+triggerall = NumExplod(7208) = 0
+trigger1 = Time = 0
+ID = 7208
+anim = 7208
+postype = p1
+pos = 0,0
+bindtime = -1
+removetime = -1
+sprpriority = 4
+scale = 0.26,0.26
+ownpal = 1
+removeongethit = 1
+
+;------------------------------------------------------------------------------
+; FIRE REAVER - BOLA DE FUEGO (7209)
+; Ajustar aqui el fotograma, posicion, escala y velocidad del proyectil.
+;------------------------------------------------------------------------------
+[State 277, Fire Reaver Projectile 7209]
+type = Projectile
+triggerall = var(20) != 0
+triggerall = var(21) = 1
+trigger1 = AnimElem = 7 ; Fotograma de salida provisional
+persistent = 0
+
+projid = 7209
+projanim = 7209
+; Action 6507: animacion vacia, ya existente en el AIR.
+projhitanim = 6507
+projremanim = 6507
+projcancelanim = 6507
+projremove = 1
+projhits = 1
+projremovetime = 90
+projedgebound = 80
+projstagebound = 80
+
+; CALIBRACION VISUAL DEL PROYECTIL
+postype = p1
+offset = 53,-70
+projscale = 0.12,0.12
+velocity = 7,0
+projsprpriority = 5
+
+; Impacto provisional: ajustar durante las pruebas de combate.
+attr = S, SP
+hitflag = MAF
+guardflag = MA
+damage = 45,5
+getpower = 45,0
+animtype = Medium
+pausetime = 0,8
+guard.pausetime = 0,6
+sparkno = -1
+guard.sparkno = -1
+hitsound = 5,2
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 10
+ground.hittime = 18
+ground.velocity = -4,0
+guard.velocity = -3
+air.type = High
+air.velocity = -3,-2
+fall = 0
+
+[State 277, Remove Fire Reaver FX]
+type = RemoveExplod
+trigger1 = AnimTime = 0
+ID = 7208
+
+[State 277, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
 

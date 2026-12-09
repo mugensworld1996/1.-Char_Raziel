@@ -308,11 +308,22 @@ ctrl = 1
 [Statedef 1205]
 type = S
 movetype = A
-physics = S
+physics = N
 anim = 1205
 velset = 0,0
 ctrl = 0
 sprpriority = 2
+
+[State 1205, Avance corto]
+type = VelSet
+trigger1 = Time = [26,53]
+x = 0.65
+
+[State 1205, Frenar]
+type = VelSet
+trigger1 = Time < 26
+trigger2 = Time >= 54
+x = 0
 
 [State 1205, Entrada]
 type = HitDef
@@ -384,6 +395,11 @@ pausetime = 1,1
 hitsound = -1,0
 guardsound = 6,0
 sparkno = -1
+
+[State 1205, Detener al terminar]
+type = VelSet
+trigger1 = AnimTime = 0
+x = 0
 
 [State 1205, Fin]
 type = ChangeState
@@ -911,4 +927,373 @@ physics = S
 type = ChangeState
 trigger1 = HitOver
 value = 130
+ctrl = 1
+
+; Combo X - 1220
+[Statedef 1220]
+type = S
+movetype = A
+physics = N
+anim = 1220
+ctrl = 0
+velset = 0,0
+movehitpersist = 0
+sprpriority = 2
+
+[State 1220, Reiniciar entrada X]
+type = VarSet
+trigger1 = Time = 0
+v = 29
+value = 0
+
+[State 1220, Esperar nueva pulsacion]
+type = VarSet
+triggerall = var(29) = 0
+trigger1 = command != "hold_x_combo"
+v = 29
+value = 1
+ignorehitpause = 1
+
+[State 1220, Guardar nueva pulsacion X]
+type = VarSet
+triggerall = var(29) = 1
+trigger1 = command = "x" && command = "hold_x_combo"
+v = 29
+value = 2
+ignorehitpause = 1
+
+[State 1220, Impacto]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 4
+persistent = 0
+attr = S, NA
+damage = 25,0
+getpower = 25,0
+animtype = Medium
+hitflag = M
+guardflag = MA
+pausetime = 6,6
+hitsound = 5,1
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 3
+ground.hittime = 35
+ground.velocity = -0.5,0
+ground.cornerpush.veloff = 0
+air.velocity = -3,-3
+fall = 0
+
+[State 1220, Enlace confirmado]
+type = ChangeState
+triggerall = var(20) = 0
+triggerall = var(29) = 2
+trigger1 = MoveHit
+value = 1222
+
+[State 1220, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1221
+ctrl = 0
+
+; Combo X - 1221
+[Statedef 1221]
+type = S
+movetype = I
+physics = N
+anim = 1221
+ctrl = 0
+velset = 0,0
+movehitpersist = 0
+sprpriority = 2
+
+[State 1221, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; Combo X - 1222
+[Statedef 1222]
+type = S
+movetype = A
+physics = N
+anim = 1222
+ctrl = 0
+velset = 0,0
+movehitpersist = 0
+sprpriority = 2
+
+[State 1222, Reiniciar entrada X]
+type = VarSet
+trigger1 = Time = 0
+v = 29
+value = 0
+
+[State 1222, Esperar nueva pulsacion]
+type = VarSet
+triggerall = var(29) = 0
+trigger1 = command != "hold_x_combo"
+v = 29
+value = 1
+ignorehitpause = 1
+
+[State 1222, Guardar nueva pulsacion X]
+type = VarSet
+triggerall = var(29) = 1
+trigger1 = command = "x" && command = "hold_x_combo"
+v = 29
+value = 2
+ignorehitpause = 1
+
+[State 1222, Impacto]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 5
+persistent = 0
+attr = S, NA
+damage = 30,0
+getpower = 30,0
+animtype = Medium
+hitflag = M
+guardflag = MA
+pausetime = 6,6
+hitsound = 5,2
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 3
+ground.hittime = 35
+ground.velocity = -0.5,0
+ground.cornerpush.veloff = 0
+air.velocity = -3,-3
+fall = 0
+
+[State 1222, Enlace confirmado]
+type = ChangeState
+triggerall = var(20) = 0
+triggerall = var(29) = 2
+trigger1 = MoveHit
+value = 1223
+
+[State 1222, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; Combo X - 1223
+[Statedef 1223]
+type = S
+movetype = A
+physics = N
+anim = 1223
+ctrl = 0
+velset = 0,0
+movehitpersist = 0
+sprpriority = 2
+
+[State 1223, Reiniciar entrada X]
+type = VarSet
+trigger1 = Time = 0
+v = 29
+value = 0
+
+[State 1223, Esperar nueva pulsacion]
+type = VarSet
+triggerall = var(29) = 0
+trigger1 = command != "hold_x_combo"
+v = 29
+value = 1
+ignorehitpause = 1
+
+[State 1223, Guardar nueva pulsacion X]
+type = VarSet
+triggerall = var(29) = 1
+trigger1 = command = "x" && command = "hold_x_combo"
+v = 29
+value = 2
+ignorehitpause = 1
+
+[State 1223, Avance]
+type = VelSet
+trigger1 = Time < 15
+x = 2.4
+
+[State 1223, Frenar]
+type = VelSet
+trigger1 = Time >= 15
+x = 0
+
+[State 1223, Impacto]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 5
+persistent = 0
+attr = S, NA
+damage = 28,0
+getpower = 28,0
+animtype = Medium
+hitflag = M
+guardflag = MA
+pausetime = 6,6
+hitsound = 5,1
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 3
+ground.hittime = 35
+ground.velocity = -0.5,0
+ground.cornerpush.veloff = 0
+air.velocity = -3,-3
+fall = 0
+
+[State 1223, Enlace confirmado]
+type = ChangeState
+triggerall = var(20) = 0
+triggerall = var(29) = 2
+trigger1 = MoveHit
+value = 1224
+
+[State 1223, Detener al terminar]
+type = VelSet
+trigger1 = AnimTime = 0
+x = 0
+
+[State 1223, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; Combo X - 1224
+[Statedef 1224]
+type = S
+movetype = A
+physics = N
+anim = 1224
+ctrl = 0
+velset = 0,0
+movehitpersist = 0
+sprpriority = 2
+
+[State 1224, Reiniciar entrada X]
+type = VarSet
+trigger1 = Time = 0
+v = 29
+value = 0
+
+[State 1224, Esperar nueva pulsacion]
+type = VarSet
+triggerall = var(29) = 0
+trigger1 = command != "hold_x_combo"
+v = 29
+value = 1
+ignorehitpause = 1
+
+[State 1224, Guardar nueva pulsacion X]
+type = VarSet
+triggerall = var(29) = 1
+trigger1 = command = "x" && command = "hold_x_combo"
+v = 29
+value = 2
+ignorehitpause = 1
+
+[State 1224, Impacto]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 4
+persistent = 0
+attr = S, NA
+damage = 35,0
+getpower = 35,0
+animtype = Medium
+hitflag = M
+guardflag = MA
+pausetime = 6,6
+hitsound = 5,2
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 3
+ground.hittime = 35
+ground.velocity = -0.5,0
+ground.cornerpush.veloff = 0
+air.velocity = -3,-3
+fall = 0
+
+[State 1224, Enlace confirmado]
+type = ChangeState
+triggerall = var(20) = 0
+triggerall = var(29) = 2
+trigger1 = MoveHit
+value = 1225
+
+[State 1224, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; Combo X - 1225
+[Statedef 1225]
+type = S
+movetype = A
+physics = N
+anim = 1225
+ctrl = 0
+velset = 0,0
+movehitpersist = 0
+sprpriority = 2
+
+[State 1225, Avance]
+type = VelSet
+trigger1 = Time < 30
+x = 5.25
+
+[State 1225, Frenar]
+type = VelSet
+trigger1 = Time >= 30
+x = 0
+
+[State 1225, Impacto]
+type = HitDef
+triggerall = var(20) = 0
+trigger1 = AnimElem = 6
+persistent = 0
+attr = S, NA
+damage = 60,0
+getpower = 60,0
+animtype = Heavy
+hitflag = M
+guardflag = MA
+pausetime = 10,10
+hitsound = 5,2
+guardsound = 6,0
+ground.type = High
+ground.slidetime = 10
+ground.hittime = 24
+ground.velocity = -7,-3
+air.velocity = -3,-3
+fall = 1
+
+[State 1225, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 1226
+ctrl = 0
+
+; Combo X - 1226
+[Statedef 1226]
+type = S
+movetype = I
+physics = N
+anim = 1226
+ctrl = 0
+velset = 0,0
+movehitpersist = 0
+sprpriority = 2
+
+[State 1226, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
 ctrl = 1

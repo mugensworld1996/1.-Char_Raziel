@@ -25,7 +25,7 @@ st1=logic/core/system.cns
 st2=logic/combat/unarmed.cns
 st3=logic/combat/sword.cns
 st4=logic/combat/weapon.cns
-;st5=logic/reavers/reavers_1.cns
+st5=logic/reavers/reavers_1.cns
 ;st6=logic/reavers/reavers_2.cns
 ;st7=logic/reavers/reavers_3.cns
 
