@@ -500,6 +500,23 @@ time = 1
 ; Don't remove the following line. It's required by the CMD standard.
 [Statedef -1]
 
+; PRUEBA 1007 - Agarrar espada clavada en rival (prioridad sobre Z)
+[State -1, Grab Embedded Sword]
+type = ChangeState
+value = 2120
+triggerall = RoundState = 2
+triggerall = command = "z" && command != "sword_switch"
+triggerall = var(20) = 4 && Ctrl && StateType = S
+triggerall = NumExplod(6508) > 0 && NumExplod(6509) > 0
+triggerall = EnemyNear, StateNo = 6520
+triggerall = EnemyNear, Alive
+triggerall = Facing != (EnemyNear, Facing)
+triggerall = P2Dist X > 0
+triggerall = abs(P2Dist Y) <= 5
+trigger1 = P2BodyDist X <= 2 ; DISTANCIA DE ACTIVACION
+
+
+
 ; Ya no hay recuperacion automatica tras lanzar la espada.
 ; El sistema -2 convierte var(20) = 2 en var(20) = 4 (PERDIDA)
 ; cuando el proyectil 6506 termina, impacta o es bloqueado.
@@ -618,6 +635,13 @@ triggerall = RoundState = 2 && var(20) = 0 && StateType = S && Ctrl
 triggerall = command != "sword_switch" && command != "holddown" && command != "holdup"
 trigger1 = command = "x"
 value = 1220
+
+[State -1, Combo patadas con espada Y]
+type = ChangeState
+triggerall = RoundState = 2 && var(20) = 0 && StateType = S && Ctrl
+triggerall = command != "sword_switch" && command != "holddown" && command != "holdup"
+trigger1 = command = "y"
+value = 1230
 
 [State -1, Estocada con giro]
 type = ChangeState

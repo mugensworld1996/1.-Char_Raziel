@@ -1,1 +1,2 @@
-
+; RAZIEL - ATAQUES EXCLUSIVOS: Light (6) / Dark (7) / Spirit (8)
+; Reservado para futuros ataques. No incluir ataques genericos.

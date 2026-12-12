@@ -118,6 +118,7 @@ ignorehitpause = 1
 type = Explod
 triggerall = !IsHelper
 triggerall = NumExplod(6509) = 0
+triggerall = var(20) != 0
 triggerall = ProjHitTime(6506) >= 0
 triggerall = ProjHitTime(6506) <= 15
 trigger1 = EnemyNear, StateNo = 6520
@@ -139,6 +140,7 @@ ignorehitpause = 1
 type = Explod
 triggerall = !IsHelper
 triggerall = NumExplod(6508) = 0
+triggerall = var(20) != 0
 triggerall = ProjHitTime(6506) >= 0
 triggerall = ProjHitTime(6506) <= 15
 trigger1 = EnemyNear, StateNo = 6520

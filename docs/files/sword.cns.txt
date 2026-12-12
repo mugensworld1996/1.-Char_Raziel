@@ -754,9 +754,22 @@ y = 0
 
 ; PRUEBA LENTA: 900 ticks = 15 segundos a 60 fps.
 ; Al terminar, vuelve a SUS estados y control originales.
+[State 6520, Sin empuje durante prueba de agarre]
+type = PlayerPush
+trigger1 = EnemyNear, StateNo = 2120
+trigger2 = EnemyNear, StateNo = 2121
+value = 0
+
+[State 6520, Pasar a stun posterior a extraccion]
+type = ChangeState
+triggerall = EnemyNear, StateNo = 2120
+trigger1 = EnemyNear, var(20) = 0
+value = 6521
+
 [State 6520, Devolver control al rival]
 type = SelfState
 trigger1 = Time >= 900
+trigger1 = (EnemyNear, StateNo != 2120)
 value = ifelse(Alive,0,5150)
 ctrl = ifelse(Alive,1,0)
 
@@ -1297,3 +1310,237 @@ type = ChangeState
 trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
+
+
+ ; 2120 - Recuperar espada del rival
+[Statedef 2120]
+type = S
+movetype = I
+physics = N
+anim = 1007
+ctrl = 0
+velset = 0,0
+sprpriority = 7
+
+[State 2120, Cancelar antes de recuperar]
+type = ChangeState
+trigger1 = RoundState != 2
+trigger2 = var(20) != 0 && (NumExplod(6508) = 0 || NumExplod(6509) = 0)
+trigger3 = var(20) != 0 && (EnemyNear, StateNo != 6520)
+value = 0
+ctrl = 1
+
+[State 2120, Sin empuje]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 2120, Alinear con rival]
+type = PosAdd
+trigger1 = 1
+x = P2Dist X - 65 ; DISTANCIA ENTRE EJES (AJUSTAR)
+
+[State 2120, Reiniciar variante de extraccion]
+type = VarSet
+trigger1 = Time = 0
+v = 30
+value = 0
+
+; Guardar X o Y durante toda la accion 1007, hasta su final.
+[State 2120, Elegir patada]
+type = VarSet
+triggerall = Anim = 1007
+trigger1 = command = "x"
+trigger2 = command = "y"
+v = 30
+value = 1
+
+[State 2120, Retraer parte trasera]
+type = Explod
+trigger1 = AnimElem = 7
+ID = 6510
+anim = 6510
+postype = p2
+pos = -6,-69 ; AJUSTAR X,Y
+facing = -1
+bindtime = -1
+removetime = -2
+sprpriority = -5
+scale = 0.275,0.275
+ownpal = 1
+removeongethit = 0
+
+[State 2120, Quitar parte delantera]
+type = RemoveExplod
+trigger1 = AnimElem = 7
+ID = 6508
+
+[State 2120, Quitar parte trasera]
+type = RemoveExplod
+trigger1 = AnimElem = 7
+ID = 6509
+
+[State 2120, Espada recuperada]
+type = VarSet
+trigger1 = AnimElem = 7
+v = 20
+value = 0
+
+[State 2120, Continuar extraccion]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = ifelse(var(30) = 1 && SelfAnimExist(1009),2122,2121)
+
+[Statedef 2121]
+type = S
+movetype = I
+physics = N
+ctrl = 0
+velset = 0,0
+sprpriority = 7
+
+[State 2121, Animacion final]
+type = ChangeAnim
+trigger1 = Time = 0
+value = ifelse(SelfAnimExist(1008),1008,1000)
+
+[State 2121, Sin empuje]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 2121, Volver a stand]
+type = ChangeState
+trigger1 = AnimTime = 0
+trigger2 = !SelfAnimExist(1008)
+value = 0
+ctrl = 1
+
+[Statedef 6521]
+type = S
+movetype = H
+physics = N
+ctrl = 0
+velset = 0,0
+sprpriority = 0
+
+[State 6521, Mantener pose de stun]
+type = ChangeAnim
+trigger1 = SelfAnimExist(5000)
+value = 5000
+elem = 1
+
+[State 6521, Alternativa]
+type = ChangeAnim
+trigger1 = !SelfAnimExist(5000) && SelfAnimExist(5010)
+value = 5010
+elem = 1
+
+[State 6521, Sin empuje durante extraccion]
+type = PlayerPush
+trigger1 = EnemyNear, StateNo = 2120
+trigger2 = EnemyNear, StateNo = 2121
+value = 0
+
+; El rival sigue inmovil hasta el fotograma de impacto de la patada.
+[State 6521, Sin empuje durante patada]
+type = PlayerPush
+trigger1 = EnemyNear, StateNo = 2122
+value = 0
+
+[State 6521, Recibir patada sincronizada]
+type = ChangeState
+triggerall = EnemyNear, StateNo = 2122
+triggerall = EnemyNear, Anim = 1009
+trigger1 = EnemyNear, AnimElemTime(11) >= 0
+value = 6522
+
+[State 6521, Recuperar control]
+type = SelfState
+trigger1 = Time >= 60
+trigger1 = EnemyNear, StateNo != 2120 && EnemyNear, StateNo != 2121 && EnemyNear, StateNo != 2122
+trigger2 = RoundState != 2
+value = ifelse(Alive,0,5150)
+ctrl = ifelse(Alive,1,0)
+
+
+; 2122 - Extraccion con patada (Z, luego Y)
+[Statedef 2122]
+type = S
+movetype = A
+physics = N
+anim = 1009
+ctrl = 0
+velset = 0,0
+sprpriority = 7
+
+[State 2122, Sin empuje durante preparacion]
+type = PlayerPush
+trigger1 = AnimElemTime(11) < 0
+value = 0
+
+[State 2122, Sonido de patada]
+type = PlaySnd
+triggerall = EnemyNear, StateNo = 6521
+trigger1 = AnimElem = 11
+value = 5,2
+
+[State 2122, Fin]
+type = ChangeState
+trigger1 = AnimTime = 0
+trigger2 = RoundState != 2
+value = 0
+ctrl = 1
+
+; 6522 - Vuelo del rival tras la patada (estado prestado)
+[Statedef 6522]
+type = A
+movetype = H
+physics = N
+ctrl = 0
+velset = 0,0
+sprpriority = 0
+
+[State 6522, Danio de la patada]
+type = LifeAdd
+trigger1 = Time = 0
+value = -60
+kill = 1
+
+[State 6522, Pose de vuelo propia]
+type = ChangeAnim
+triggerall = SelfAnimExist(5030)
+trigger1 = Time = 0
+value = 5030
+
+[State 6522, Impulso hacia atras]
+type = VelSet
+trigger1 = Time = 0
+x = -9
+y = -5
+
+[State 6522, Gravedad]
+type = VelAdd
+trigger1 = Time > 0
+y = 0.45
+
+[State 6522, Sin empuje en vuelo]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 6522, Aterrizar]
+type = PosSet
+trigger1 = Time > 0 && Vel Y > 0 && Pos Y >= 0
+y = 0
+
+[State 6522, Detener al aterrizar]
+type = VelSet
+trigger1 = Time > 0 && Vel Y > 0 && Pos Y >= 0
+x = 0
+
+[State 6522, Volver a estados propios en el suelo]
+type = SelfState
+trigger1 = Time > 0 && Vel Y > 0 && Pos Y >= 0
+value = 5110
+ctrl = 0
